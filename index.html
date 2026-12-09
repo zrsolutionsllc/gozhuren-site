@@ -48,27 +48,50 @@ html{scroll-padding-top:92px;scroll-behavior:smooth}
 .nav .in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--rule),0 10px 30px -18px rgba(15,22,48,.35);border:1px solid var(--rule)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.06em;white-space:nowrap}
 .logo .mark{width:28px;height:32px}
-.links{display:flex;gap:2px;margin-left:auto}
-.links a{text-decoration:none;padding:9px 12px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--mute);white-space:nowrap}
-.links a:hover{background:var(--soft);color:var(--ink)}
+.links{display:flex;gap:4px;margin-left:auto}
+.dd{position:relative}
+.ddb{font:inherit;font-weight:600;font-size:14.5px;color:var(--mute);background:none;border:0;cursor:pointer;padding:10px 14px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ddb::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6}
+.ddb:hover,.dd.open .ddb{background:var(--soft);color:var(--ink)}
+.ddb.buy{background:color-mix(in srgb,var(--amber) 22%,var(--bg));color:var(--ink)}
+.ddb.buy:hover,.dd.open .ddb.buy{background:color-mix(in srgb,var(--amber) 38%,var(--bg))}
+.pop{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:280px;background:var(--bg);border:1px solid var(--rule);border-radius:20px;padding:8px;box-shadow:0 24px 48px -20px rgba(15,22,48,.35)}
+.pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd.open .pop{display:grid}
+@media(hover:hover) and (min-width:861px){.dd:hover .pop{display:grid}}
+.pop a{text-decoration:none;padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.pop a:hover{background:var(--soft)}
+.pop b{font-size:15px}.pop small{font-size:13px;color:var(--mute)}
 .lang{display:flex;background:var(--soft);border-radius:999px;padding:3px;flex:none}
 .lang button{font:inherit;font-size:13.5px;font-weight:700;border:0;background:none;color:var(--mute);min-width:46px;min-height:38px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 2px 8px -2px rgba(15,22,48,.25)}
 .nav .btn{min-height:44px;padding:0 18px;font-size:14.5px}
 .menu{display:none;font:inherit;font-weight:700;border:0;background:var(--soft);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
-@media(max-width:1100px){.links{display:none;position:absolute;top:calc(100% + 8px);left:max(2vw,10px);right:max(2vw,10px);background:var(--bg);flex-direction:column;padding:10px;border-radius:24px;border:1px solid var(--rule);box-shadow:0 20px 40px -20px rgba(15,22,48,.4)}.links.open{display:flex}.links a{padding:14px 16px;font-size:16px;color:var(--ink)}.menu{display:block;margin-left:auto}}
+@media(max-width:860px){.links{display:none;max-height:calc(100vh - 110px);overflow:auto;position:absolute;top:calc(100% + 8px);left:max(2vw,10px);right:max(2vw,10px);background:var(--bg);flex-direction:column;padding:10px;border-radius:24px;border:1px solid var(--rule);box-shadow:0 20px 40px -20px rgba(15,22,48,.4)}.links.open{display:flex}.dd{position:static}.ddb{pointer-events:none;padding:12px 12px 4px;font-size:13px;color:var(--mute)}.ddb::after{display:none}.ddb.buy{background:none}.pop{display:grid;position:static;transform:none;border:0;box-shadow:none;padding:0;min-width:0}.pop::before{display:none}.pop a{padding:12px}.menu{display:block;margin-left:auto}}
 @media(max-width:640px){.nav .btn{display:none}.logo .txt{display:none}.nav .in{padding-left:14px}}
 </style>
 <header class="nav"><div class="in">
   <a class="logo" href="#top" aria-label="Zhuren Solutions home"><span class="mark" aria-hidden="true"></span><span class="txt">ZHUREN SOLUTIONS</span></a>
   <nav class="links" id="links">
-    <a href="#services"><span class="en">Services</span><span class="zh">服务</span></a>
-    <a href="#process"><span class="en">How we work</span><span class="zh">合作方式</span></a>
-    <a href="#check"><span class="en">Readiness check</span><span class="zh">准备度自测</span></a>
-    <a href="#cases"><span class="en">Results</span><span class="zh">案例</span></a>
-    <a href="#impact"><span class="en">Impact</span><span class="zh">社会责任</span></a>
-    <a href="#buy"><span class="en">Buy from us</span><span class="zh">采购</span></a>
-    <a href="#team"><span class="en">Team</span><span class="zh">团队</span></a>
+    <div class="dd"><button class="ddb" aria-expanded="false"><span class="en">For brands</span><span class="zh">品牌服务</span></button>
+      <div class="pop">
+        <a href="#services"><b><span class="en">Services</span><span class="zh">服务</span></b><small><span class="en">Five lines, one loop</span><span class="zh">五条服务线，一个闭环</span></small></a>
+        <a href="#process"><b><span class="en">How we work</span><span class="zh">合作流程</span></b><small><span class="en">From first call to scale</span><span class="zh">从首次沟通到规模化</span></small></a>
+        <a href="#check"><b><span class="en">Readiness check</span><span class="zh">准备度自测</span></b><small><span class="en">Six questions, two minutes</span><span class="zh">六个问题，两分钟</span></small></a>
+        <a href="#cases"><b><span class="en">Results</span><span class="zh">案例</span></b><small><span class="en">Jackery, viaim, Hover and more</span><span class="zh">Jackery、viaim、Hover 等</span></small></a>
+      </div></div>
+    <div class="dd"><button class="ddb buy" aria-expanded="false"><span class="en">Buy from us</span><span class="zh">采购</span></button>
+      <div class="pop">
+        <a href="#buy" data-open="t-jk"><b>Jackery</b><small><span class="en">Power for organizations</span><span class="zh">机构电源采购</span></small></a>
+        <a href="#buy" data-open="t-mc"><b>Momcozy</b><small><span class="en">Wholesale for retailers</span><span class="zh">零售商批发</span></small></a>
+        <a href="#buy" data-open="t-shop"><b><span class="en">Shop online</span><span class="zh">网上购买</span></b><small><span class="en">Our store and eBay</span><span class="zh">官方网店与 eBay</span></small></a>
+      </div></div>
+    <div class="dd"><button class="ddb" aria-expanded="false"><span class="en">About</span><span class="zh">关于我们</span></button>
+      <div class="pop">
+        <a href="#team"><b><span class="en">Our story &amp; team</span><span class="zh">初衷与团队</span></b><small><span class="en">Why we started Zhuren</span><span class="zh">我们为什么创立 Zhuren</span></small></a>
+        <a href="#impact"><b><span class="en">Impact</span><span class="zh">社会责任</span></b><small><span class="en">Power where it matters most</span><span class="zh">把电力送到最需要的地方</span></small></a>
+        <a href="#contact"><b><span class="en">Contact</span><span class="zh">联系我们</span></b><small>sales@gozhuren.com</small></a>
+      </div></div>
   </nav>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links"><span class="en">Menu</span><span class="zh">菜单</span></button>
   <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="zh" aria-pressed="false">中文</button></div>
@@ -698,7 +721,14 @@ $('#mcAsk').addEventListener('click',()=>{if(ONLY){location.href='mailto:sales@g
 
 /* ---------- nav + language ---------- */
 $('#menuBtn').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
-$('#links').addEventListener('click',e=>{if(e.target.closest('a')){$('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false)}});
+const closeDD=()=>$$('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')});
+$('#links').addEventListener('click',e=>{
+  const bt=e.target.closest('.ddb');if(bt){const d=bt.parentElement,o=!d.classList.contains('open');closeDD();if(o){d.classList.add('open');bt.setAttribute('aria-expanded','true')}return}
+  const a=e.target.closest('a');if(!a)return;
+  if(a.dataset.open){const t=$(`.tab[data-tab="${a.dataset.open}"]`);if(t)t.click()}
+  closeDD();$('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
 function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$$('option[data-en]').forEach(o=>o.textContent=o.dataset[l]);F.elements.cat.placeholder=l==='zh'?'例如：智能音频、户外电源':'e.g. smart audio, power stations';store.set('zr-lang',l);draw()}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
