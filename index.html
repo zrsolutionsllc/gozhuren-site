@@ -730,6 +730,7 @@ $('#links').addEventListener('click',e=>{
   closeDD();$('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false)});
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
+$('.logo').addEventListener('click',e=>{e.preventDefault();closeDD();$('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-open]');if(!a||a.closest('#links'))return;const t=$(`.tab[data-tab="${a.dataset.open}"]`);if(t)t.click()});
 function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$$('option[data-en]').forEach(o=>o.textContent=o.dataset[l]);F.elements.cat.placeholder=l==='zh'?'例如：智能音频、户外电源':'e.g. smart audio, power stations';store.set('zr-lang',l);draw()}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
