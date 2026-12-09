@@ -16,7 +16,7 @@
    PICTURE: a live metro diagram glowing on a deep electric-blue stage; pick a line, see the pain and the fix.
    COLOUR and TYPE: white and cool-grey panels, electric blue stage, line colours red/amber/cyan/green/white; Figtree 800 + Figtree, Noto Sans SC.
    LAYOUT: floating pill nav, rounded stage hero, fact strip, then bento panels; widens to 1360px, stacks cleanly on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0e19);--ink:light-dark(#0f1630,#eef2fb);--mute:light-dark(#5a6380,#9ba6c2);--soft:light-dark(#f2f5fb,#131a2b);--soft2:light-dark(#e8edf8,#1a2238);--rule:light-dark(#e2e7f2,#232c44);--blue:#1f4bff;--deep:#0a1f7a;--red:#ff4a3d;--amber:#ffb400;--cyan:#22d3ee;--green:#18c37e;--r:28px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0e19);--ink:light-dark(#0f1630,#eef2fb);--mute:light-dark(#5a6380,#9ba6c2);--soft:light-dark(#f2f5fb,#131a2b);--soft2:light-dark(#e8edf8,#1a2238);--rule:light-dark(#e2e7f2,#232c44);--blue:#1f4bff;--deep:#0a1f7a;--red:#ff4a3d;--amber:#ffb400;--cyan:#22d3ee;--green:#18c37e;--r:28px;--s1:light-dark(#f1f5ff,#141c3d);--s2:light-dark(#dfe8ff,#0d1430);--sg1:light-dark(#c8d7ff,#2b3f9c);--sg2:light-dark(rgba(34,211,238,.20),rgba(34,211,238,.18));--sink:light-dark(#0f1630,#eef2fb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -75,21 +75,21 @@ html{scroll-padding-top:92px;scroll-behavior:smooth}
 </div></header>
 
 <style>
-.stage{margin:18px max(2vw,10px) 0;border-radius:clamp(26px,3vw,44px);color:#fff;overflow:hidden;position:relative;
- background:radial-gradient(55% 70% at 88% 0%,#4f7dff 0%,transparent 62%),radial-gradient(45% 55% at 0% 100%,rgba(34,211,238,.45) 0%,transparent 60%),linear-gradient(160deg,#1238d6 0%,#0a1f7a 70%)}
-.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px);background-size:26px 26px;mask:linear-gradient(180deg,#000 0%,transparent 75%);-webkit-mask:linear-gradient(180deg,#000 0%,transparent 75%);pointer-events:none}
+.stage{margin:18px max(2vw,10px) 0;border-radius:clamp(26px,3vw,44px);color:var(--sink);overflow:hidden;position:relative;
+ background:radial-gradient(55% 70% at 88% 0%,var(--sg1) 0%,transparent 62%),radial-gradient(45% 55% at 0% 100%,var(--sg2) 0%,transparent 60%),linear-gradient(160deg,var(--s1) 0%,var(--s2) 100%)}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(31,75,255,.13) 1px,transparent 1.2px);background-size:26px 26px;mask:linear-gradient(180deg,#000 0%,transparent 75%);-webkit-mask:linear-gradient(180deg,#000 0%,transparent 75%);pointer-events:none}
 .stage .wrap{position:relative;max-width:1440px;padding:clamp(48px,7vw,104px) clamp(18px,4vw,64px) clamp(22px,3vw,44px)}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px 7px 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);box-shadow:inset 0 0 0 1px var(--rule)}
 .pill i{width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:12px;color:#06301f;font-weight:800}
 .stage h1{font-size:clamp(40px,6.4vw,104px);letter-spacing:-.035em;max-width:12ch;margin-top:22px}
 html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
-.stage .lede{color:rgba(255,255,255,.82);max-width:58ch}
+.stage .lede{color:var(--mute);max-width:58ch}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
 .hgrid .hside .lede{margin-top:0}
 @media(max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr);gap:0}.hgrid .hside .lede{margin-top:18px}}
 .stage .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .map{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;margin-top:clamp(36px,5vw,64px)}
-.mapbox{border-radius:26px;padding:10px;background:rgba(5,14,60,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.mapbox{border-radius:26px;padding:10px;background:linear-gradient(160deg,#16225e,#0d1645);box-shadow:0 24px 50px -28px rgba(13,22,69,.55)}
 #metro{min-height:clamp(300px,30vw,440px)}
 #metro .ln{cursor:pointer;transition:opacity .25s}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 6px 4px}
@@ -98,7 +98,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .stage .chip{background:rgba(255,255,255,.1);color:#fff}
 .stage .chip[aria-pressed=true]{background:#fff;color:var(--deep)}
-.panel{border-radius:26px;padding:clamp(22px,2.4vw,34px);background:rgba(255,255,255,.96);color:#0f1630;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.panel{border-radius:26px;padding:clamp(22px,2.4vw,34px);background:#fff;color:#0f1630;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;box-shadow:0 24px 50px -30px rgba(15,22,48,.35)}
 .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
 .panel .tag{font-size:14px;font-weight:700;color:#5a6380;display:flex;align-items:center;gap:8px}
 .panel .tag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -108,10 +108,10 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .panel .proof{font-size:15px;color:#5a6380;margin-top:auto}.panel .proof b{color:#0f1630}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage .acts .btn{flex:1 1 100%}}
-.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:16px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.14)}
-.facts div{background:rgba(5,14,60,.42);padding:18px 20px}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:16px;border-radius:22px;overflow:hidden;background:var(--rule)}
+.facts div{background:color-mix(in srgb,var(--bg) 78%,transparent);padding:18px 20px}
 .facts b{display:block;font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.facts span{font-size:14px;color:rgba(255,255,255,.75)}
+.facts span{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child{grid-column:1/-1}}
 </style>
 <section class="stage" id="top"><div class="wrap">
@@ -119,8 +119,8 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
   <div class="hgrid"><h1><span class="en">Where there's a pain, there's a solution.</span><span class="zh">有痛点的地方，就有解决方案。</span></h1>
   <div class="hside"><p class="lede"><span class="en">One team that takes consumer electronics brands from the factory to the North American customer — distribution, marketing, e-commerce, supply chain and after-sales, run as a single loop.</span><span class="zh">一支团队，把消费电子品牌从工厂带到北美消费者手中——渠道分销、市场营销、电商运营、供应链与售后服务，形成完整的商业闭环。</span></p>
   <div class="acts">
-    <a class="btn light" href="#contact"><span class="en">Tell us your North American plan</span><span class="zh">聊聊你的北美计划</span></a>
-    <a class="btn line" href="#check"><span class="en">Take the 2-minute readiness check</span><span class="zh">2 分钟准备度自测</span></a>
+    <a class="btn" href="#contact"><span class="en">Tell us your North American plan</span><span class="zh">聊聊你的北美计划</span></a>
+    <a class="btn ghost" href="#check" style="background:color-mix(in srgb,var(--bg) 60%,transparent)"><span class="en">Take the 2-minute readiness check</span><span class="zh">2 分钟准备度自测</span></a>
   </div></div></div>
   <div class="map" id="services">
     <div class="mapbox">
@@ -374,13 +374,13 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 </div></section>
 
 <style>
-.contactw{border-radius:clamp(26px,3vw,44px);margin:0 max(2vw,10px);background:linear-gradient(160deg,#1238d6,#0a1f7a);color:#fff;position:relative;overflow:hidden}
-.contactw::before{content:"";position:absolute;width:520px;height:520px;right:-180px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.45),transparent 65%)}
+.contactw{border-radius:clamp(26px,3vw,44px);margin:0 max(2vw,10px);background:radial-gradient(50% 70% at 0% 0%,var(--sg1),transparent 60%),linear-gradient(160deg,var(--s1),var(--s2));color:var(--sink);position:relative;overflow:hidden}
+.contactw::before{content:"";position:absolute;width:520px;height:520px;right:-180px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,var(--sg2),transparent 65%)}
 .contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);position:relative}
-.contact .lede{color:rgba(255,255,255,.8)}
+.contact .lede{color:var(--mute)}
 .contact dl{margin:28px 0 0;display:grid;gap:10px}
-.contact dl>div{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.contact dt{font-size:13.5px;color:rgba(255,255,255,.7);font-weight:700}.contact dd{margin:2px 0 0;font-weight:600}
+.contact dl>div{padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--bg) 72%,transparent);box-shadow:inset 0 0 0 1px var(--rule)}
+.contact dt{font-size:13.5px;color:var(--mute);font-weight:700}.contact dd{margin:2px 0 0;font-weight:600}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--bg);color:var(--ink);border-radius:var(--r);padding:clamp(20px,2.6vw,32px)}
 form label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:700}
 form .full{grid-column:1/-1}
