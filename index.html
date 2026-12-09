@@ -579,11 +579,11 @@ $('#cart').addEventListener('click',async e=>{
 const AV={
  YL:`<path d="M34 58 C32 32 46 22 60 22 C76 22 88 32 86 58 L86 72 C82 66 80 56 76 48 C66 52 50 50 42 44 C40 54 40 64 34 72Z" fill="#1d2340"/>`,
  EQ:`<path d="M33 54 C33 30 46 22 60 22 C74 22 87 30 87 54 L90 104 C80 108 72 102 72 92 L48 92 C48 102 40 108 30 104Z" fill="#3b2a26"/>`,
- JC:''};
+ TJ:''};
 const AVF={
  YL:`<g fill="none" stroke="#1d2340" stroke-width="3"><circle cx="51" cy="56" r="7.5"/><circle cx="69" cy="56" r="7.5"/><path d="M58.5 56h3M43.5 54l-6-2M76.5 54l6-2"/></g><circle cx="51" cy="56" r="2.2" fill="#1d2340"/><circle cx="69" cy="56" r="2.2" fill="#1d2340"/>`,
  EQ:`<path d="M37 50 C39 32 50 27 60 27 C72 27 83 34 83 50 C72 46 62 40 56 34 C51 42 45 47 37 50Z" fill="#3b2a26"/><circle cx="52" cy="56" r="2.4" fill="#1d2340"/><circle cx="68" cy="56" r="2.4" fill="#1d2340"/>`,
- JC:`<path d="M37 50 C36 30 48 25 60 25 C74 25 84 31 83 50 C79 41 71 37 60 37 C50 37 42 41 37 50Z" fill="#1d2340"/><circle cx="52" cy="56" r="2.4" fill="#1d2340"/><circle cx="68" cy="56" r="2.4" fill="#1d2340"/>`};
+ TJ:`<path d="M37 50 C36 30 48 25 60 25 C74 25 84 31 83 50 C79 41 71 37 60 37 C50 37 42 41 37 50Z" fill="#1d2340"/><circle cx="52" cy="56" r="2.4" fill="#1d2340"/><circle cx="68" cy="56" r="2.4" fill="#1d2340"/>`};
 const avatar=(k,c,shirt)=>`<svg viewBox="0 0 120 120" role="img" aria-label="${k}"><defs><clipPath id="cl-${k}"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#cl-${k})"><rect width="120" height="120" fill="${c}"/>${AV[k]}<rect x="53" y="70" width="14" height="16" fill="#f3c4a6"/><path d="M18 124 C20 96 38 84 60 84 C82 84 100 96 102 124Z" fill="${shirt}"/><circle cx="60" cy="54" r="22" fill="#ffd9c2"/>${AVF[k]}<path d="M53 65 q7 5 14 0" fill="none" stroke="#c0705a" stroke-width="2.4" stroke-linecap="round"/></g></svg>`;
 const FDR=[
  {k:'YL',c:'#ff4a3d',sh:'#0f1630',role:{en:'Brand launch & channels',zh:'品牌落地与渠道'},
@@ -592,7 +592,7 @@ const FDR=[
  {k:'EQ',c:'#1f4bff',sh:'#ffb400',role:{en:'Finance, tax & client service',zh:'财务税务与客户服务'},
   d:{en:'Cornell MBA with deep experience in finance and tax, and client service at the highest standard.',zh:'康奈尔大学 MBA，财务与税务经验丰富，客户服务专业周到、尽善尽美。'},
   t:[{en:'Cornell MBA',zh:'康奈尔 MBA'},{en:'Finance & tax',zh:'财务与税务'},{en:'Client service',zh:'客户服务'}]},
- {k:'JC',c:'#18c37e',sh:'#1d2340',role:{en:'Technology & ventures',zh:'科技管理与投资创业'},
+ {k:'TJ',c:'#18c37e',sh:'#1d2340',role:{en:'Technology & ventures',zh:'科技管理与投资创业'},
   d:{en:'Extensive management experience in the technology industry and at leading electronics brands, plus a track record as an investor and entrepreneur.',zh:'在科技行业及顶尖电子品牌拥有丰富的管理经验，兼具投资人与创业者经历。'},
   t:[{en:'Tech leadership',zh:'科技管理'},{en:'Top electronics brands',zh:'顶尖电子品牌'},{en:'Investing & startups',zh:'投资与创业'}]}
 ];
