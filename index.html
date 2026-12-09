@@ -241,7 +241,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 </div></section>
 
 <style>
-.brands{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:26px;padding:18px 0;border-block:1px solid var(--rule)}.brands span{font-size:clamp(20px,2vw,28px);font-weight:800;letter-spacing:-.01em;color:var(--mute)}
+.brands{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:26px;padding:18px 0;border-block:1px solid var(--rule)}.brands span,.brands a{font-size:clamp(20px,2vw,28px);font-weight:800;letter-spacing:-.01em;color:var(--mute);text-decoration:none}.brands a:hover{color:var(--blue)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .case{border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;background:var(--soft);position:relative;overflow:hidden}
@@ -250,6 +250,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .case .who i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .case h3{font-size:clamp(20px,1.7vw,24px)}
 .case p{font-size:15.5px;color:var(--mute)}
+.case .go{display:flex;flex-direction:column;gap:6px;margin-top:4px;position:relative;z-index:1}.case .go a{font-weight:700;color:var(--blue);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:6px}.case .go a::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}.case .go a:hover{text-decoration:underline}
 .case .svc{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .case .svc span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--bg)}
 .case.feat{grid-column:span 2;background:linear-gradient(135deg,color-mix(in srgb,var(--green) 22%,var(--soft)),var(--soft) 70%)}
@@ -259,7 +260,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 </style>
 <section class="band" id="cases"><div class="wrap">
   <h2><span class="en">What we've done for brands like yours</span><span class="zh">我们为同类品牌做过的事</span></h2>
-  <div class="brands" aria-label="Brands we work with"><span>Jackery</span><span>viaim</span><span>Hover</span><span>Kiwibit</span><span>Momcozy</span></div>
+  <div class="brands" aria-label="Brands we work with"><a href="#buy" data-open="t-jk">Jackery</a><span>viaim</span><span>Hover</span><span>Kiwibit</span><a href="#buy" data-open="t-mc">Momcozy</a></div>
   <div class="filters" id="filters"></div>
   <div class="cases" id="caseList"></div>
   <p class="small"><span class="en">Some client names are withheld at the client’s request; more detail available on request.</span><span class="zh">部分客户应其要求未公开名称；详细信息可应要求提供。</span></p>
@@ -613,11 +614,11 @@ function renderRes(){
 
 /* ---------- cases ---------- */
 const CASES=[
- {s:['dist'],c:'var(--green)',who:{en:'Jackery · authorized distributor',zh:'Jackery · 授权分销商'},t:{en:'Built an institutional sales channel',zh:'搭建机构采购渠道'},d:{en:'Small-B2B distribution of portable power to nonprofits, schools, county emergency management, public health and military units.',zh:'面向非营利组织、学校、县级应急管理、公共卫生和军方单位的便携电源小 B 分销。'}},
+ {s:['dist'],c:'var(--green)',go:[{h:'#buy',o:'t-jk',en:'Buy Jackery for your organization',zh:'机构采购 Jackery'},{h:'#impact',en:'See impact stories',zh:'查看社会责任故事'}],who:{en:'Jackery · authorized distributor',zh:'Jackery · 授权分销商'},t:{en:'Built an institutional sales channel',zh:'搭建机构采购渠道'},d:{en:'Small-B2B distribution of portable power to nonprofits, schools, county emergency management, public health and military units.',zh:'面向非营利组织、学校、县级应急管理、公共卫生和军方单位的便携电源小 B 分销。'}},
  {s:['ecom'],c:'var(--cyan)',who:{en:'viaim · AI audio',zh:'viaim · AI 音频'},t:{en:'Marketplace launch across four platforms',zh:'四大平台同步上线'},d:{en:'Amazon, Best Buy Marketplace, Walmart Marketplace and eBay — accounts, listings and operations.',zh:'Amazon、Best Buy Marketplace、Walmart Marketplace 与 eBay——开户、上架与运营。'}},
  {s:['dist'],c:'var(--red)',who:{en:'Hover · camera drones',zh:'Hover · 相机无人机'},t:{en:'Specialty retail opened',zh:'打开专业零售渠道'},d:{en:'Secured B&H Photo and Adorama, the two specialty retailers camera and drone buyers trust.',zh:'进入 B&H Photo 和 Adorama——相机与无人机用户最信赖的两家专业零售商。'}},
  {s:['dist','mkt'],c:'var(--amber)',who:{en:'Kiwibit',zh:'Kiwibit'},t:{en:'First landing in North America',zh:'首次落地北美'},d:{en:'Market entry plan, local team recruiting and the first offline retail channels.',zh:'市场进入规划、本地团队招聘，以及首批线下零售渠道。'}},
- {s:['dist'],c:'#ff7aa8',who:{en:'Momcozy · authorized distributor',zh:'Momcozy · 授权分销商'},t:{en:'Serving the retailers a big brand can’t reach',zh:'服务大品牌顾不到的零售客户'},d:{en:'Distribution for small, independent and online retail accounts in the US, with drop-ship from US stock.',zh:'为美国中小型、独立及线上零售客户提供分销，从美国库存直接代发。'}},
+ {s:['dist'],c:'#ff7aa8',go:[{h:'#buy',o:'t-mc',en:'Momcozy wholesale for retailers',zh:'Momcozy 零售商批发'}],who:{en:'Momcozy · authorized distributor',zh:'Momcozy · 授权分销商'},t:{en:'Serving the retailers a big brand can’t reach',zh:'服务大品牌顾不到的零售客户'},d:{en:'Distribution for small, independent and online retail accounts in the US, with drop-ship from US stock.',zh:'为美国中小型、独立及线上零售客户提供分销，从美国库存直接代发。'}},
  {s:['mkt','ecom'],c:'var(--blue)',who:{en:'Amazon seller',zh:'Amazon 卖家'},t:{en:'Advertising tuned for efficiency',zh:'广告投放效率优化'},d:{en:'Audit and restructure of Amazon advertising to cut wasted spend.',zh:'诊断并重构 Amazon 广告结构，减少无效花费。'}}
 ];
 const FIL=[{id:'all',c:'var(--ink)',name:{en:'All',zh:'全部'}},...LINES.slice(0,3)];
@@ -625,7 +626,7 @@ let fil='all';
 function renderCases(){
   $('#filters').innerHTML=FIL.map(f=>`<button class="chip" style="--c:${f.c}" data-f="${f.id}" aria-pressed="${f.id===fil}"><i></i>${B(f.name)}</button>`).join('');
   const nm=id=>LINES.find(l=>l.id===id).name;
-  $('#caseList').innerHTML=CASES.filter(c=>fil==='all'||c.s.includes(fil)).map(c=>`<article class="case${c.f&&fil==='all'?' feat':''}" style="--c:${c.c}"><span class="who"><i></i>${B(c.who)}</span><h3>${B(c.t)}</h3><p>${B(c.d)}</p><div class="svc">${c.s.map(s=>`<span>${B(nm(s))}</span>`).join('')}</div></article>`).join('');
+  $('#caseList').innerHTML=CASES.filter(c=>fil==='all'||c.s.includes(fil)).map(c=>`<article class="case${c.f&&fil==='all'?' feat':''}" style="--c:${c.c}"><span class="who"><i></i>${B(c.who)}</span><h3>${B(c.t)}</h3><p>${B(c.d)}</p>${c.go?`<div class="go">${c.go.map(g=>`<a href="${g.h}"${g.o?` data-open="${g.o}"`:''}>${B(g)}</a>`).join('')}</div>`:''}<div class="svc">${c.s.map(s=>`<span>${B(nm(s))}</span>`).join('')}</div></article>`).join('');
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fil=b.dataset.f;renderCases()}});
 
@@ -729,6 +730,7 @@ $('#links').addEventListener('click',e=>{
   closeDD();$('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false)});
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-open]');if(!a||a.closest('#links'))return;const t=$(`.tab[data-tab="${a.dataset.open}"]`);if(t)t.click()});
 function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$$('option[data-en]').forEach(o=>o.textContent=o.dataset[l]);F.elements.cat.placeholder=l==='zh'?'例如：智能音频、户外电源':'e.g. smart audio, power stations';store.set('zr-lang',l);draw()}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
