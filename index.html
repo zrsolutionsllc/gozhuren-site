@@ -66,6 +66,7 @@ html{scroll-padding-top:92px;scroll-behavior:smooth}
     <a href="#process"><span class="en">How we work</span><span class="zh">合作方式</span></a>
     <a href="#check"><span class="en">Readiness check</span><span class="zh">准备度自测</span></a>
     <a href="#cases"><span class="en">Results</span><span class="zh">案例</span></a>
+    <a href="#impact"><span class="en">Impact</span><span class="zh">社会责任</span></a>
     <a href="#buy"><span class="en">Buy from us</span><span class="zh">采购</span></a>
     <a href="#team"><span class="en">Team</span><span class="zh">团队</span></a>
   </nav>
@@ -242,6 +243,50 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 </div></section>
 
 <style>
+.impact .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.istory{border-radius:var(--r);padding:28px;background:var(--soft);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.istory .ic{width:56px;height:56px;border-radius:18px;background:var(--c);display:grid;place-items:center}
+.istory .ic svg{width:30px;height:30px}
+.istory .kind{font-size:14px;font-weight:700;color:var(--mute)}
+.istory h3{font-size:clamp(20px,1.7vw,24px)}
+.istory p{color:var(--mute);font-size:15.5px}
+.istory .use{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font-size:14.5px;font-weight:600}
+.istory .use span.k{color:var(--mute);font-weight:500}
+@media(max-width:1000px){.stories{grid-template-columns:minmax(0,1fr)}.istory{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:20px}.istory>*:not(.ic){grid-column:2}.istory .ic{grid-row:1/span 4}.impact .head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.istory{display:flex}}
+</style>
+<section class="band impact" id="impact"><div class="wrap">
+  <div class="head">
+    <h2><span class="en">Power where it matters most</span><span class="zh">把电力送到最需要的地方</span></h2>
+    <p class="lede" style="margin-top:0"><span class="en">Some of the equipment we supply ends up far from a store shelf — in places where a reliable power source changes what people can do. We are proud that our partners trust us to deliver it.</span><span class="zh">我们供应的一些设备，最终去到的不是货架，而是那些"有没有电"会直接改变人们处境的地方。合作伙伴愿意把这样的任务交给我们，我们深感荣幸。</span></p>
+  </div>
+  <div class="stories">
+    <article class="istory" style="--c:color-mix(in srgb,var(--amber) 22%,var(--bg))">
+      <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#b37a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 15 16 6l11 9v12H5z"/><path d="M17 13l-4 6h5l-3 5"/></svg></span>
+      <span class="kind"><span class="en">Humanitarian aid</span><span class="zh">人道主义援助</span></span>
+      <h3><span class="en">Keeping families going through blackouts</span><span class="zh">陪伴家庭度过停电</span></h3>
+      <p><span class="en">A leading international NGO dedicated to humanitarian aid and infrastructure restoration includes Jackery Solar Generators in its Solar Energy Resilience Program, helping families near frontline areas get through continuous blackouts.</span><span class="zh">一家致力于人道主义援助与基础设施修复的国际知名 NGO，将 Jackery 太阳能发电机纳入其"太阳能韧性计划"，帮助前线附近的家庭度过持续停电。</span></p>
+      <p class="use"><span class="k"><span class="en">Equipment:</span><span class="zh">设备：</span></span> Jackery Solar Generators</p>
+    </article>
+    <article class="istory" style="--c:color-mix(in srgb,var(--red) 16%,var(--bg))">
+      <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#d6362b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M16 10v12M10 16h12"/></svg></span>
+      <span class="kind"><span class="en">Home healthcare</span><span class="zh">居家医疗</span></span>
+      <h3><span class="en">Backup power for patients at home</span><span class="zh">为居家患者提供备用电力</span></h3>
+      <p><span class="en">A specialized federal home healthcare provider coordinates medical care and government benefit programs for former nuclear energy and defense workers. Jackery keeps patients’ home medical equipment powered through outages.</span><span class="zh">一家专业的联邦居家医疗机构，为前核能与国防设施工作者协调医疗服务与政府福利项目。Jackery 在停电时为患者的居家医疗设备持续供电。</span></p>
+      <p class="use"><span class="k"><span class="en">Equipment:</span><span class="zh">设备：</span></span> <span class="en">Jackery portable power stations</span><span class="zh">Jackery 便携电源</span></p>
+    </article>
+    <article class="istory" style="--c:color-mix(in srgb,var(--blue) 14%,var(--bg))">
+      <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#1f4bff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3.2"/><path d="M4 26c0-4.4 3.1-7 7-7s7 2.6 7 7M18 26c.4-3.6 2-5.6 4.6-5.6 2.8 0 4.6 2 5 5.6"/></svg></span>
+      <span class="kind"><span class="en">Community</span><span class="zh">社区公益</span></span>
+      <h3><span class="en">Game day, whatever the weather</span><span class="zh">无惧严寒的比赛日</span></h3>
+      <p><span class="en">The official philanthropic foundation of a major NFL franchise drives community impact through food security, youth sports access and regional crisis relief. Jackery portable power stations keep stadium TVs running, even in freezing game-day weather.</span><span class="zh">一支知名 NFL 球队的官方慈善基金会，通过食品保障、青少年体育和区域危机救援推动社区发展。即使在严寒的比赛日，Jackery 便携电源也能让球场电视稳定运行。</span></p>
+      <p class="use"><span class="k"><span class="en">Equipment:</span><span class="zh">设备：</span></span> <span class="en">Jackery portable power stations</span><span class="zh">Jackery 便携电源</span></p>
+    </article>
+  </div>
+</div></section>
+
+<style>
 .jk{border-radius:clamp(26px,3vw,44px);margin:0 max(2vw,10px);background:radial-gradient(60% 80% at 100% 0%,color-mix(in srgb,var(--amber) 35%,transparent),transparent 60%),color-mix(in srgb,var(--amber) 10%,var(--bg))}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .seg span{font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--bg)}
@@ -260,6 +305,14 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .cart li button{font:inherit;font-size:13.5px;font-weight:700;border:0;background:none;color:var(--red);cursor:pointer;min-height:36px}
 .cart .empty{color:var(--mute);font-size:15px;margin:14px 0;padding:18px;border-radius:16px;border:1.5px dashed var(--rule)}
 .cart .acts{display:flex;flex-wrap:wrap;gap:8px}
+.pw{margin-top:22px;font-size:20px}
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 22px}
+.pcard{background:var(--bg);border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--amber)}
+.pcard b{font-size:16.5px}.pcard p{color:var(--mute);font-size:15px}
+.pcard.wide{grid-column:span 2}
+@media(max-width:1000px){.partners{grid-template-columns:repeat(2,minmax(0,1fr))}.pcard.wide{grid-column:auto}}
+@media(max-width:600px){.partners{grid-template-columns:minmax(0,1fr)}}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
 .tab{font:inherit;text-align:left;border:0;cursor:pointer;border-radius:20px;padding:16px 18px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 0 0 1.5px transparent}
 .tab b{font-size:18px}.tab>span{font-size:14px;color:var(--mute);font-weight:600}
@@ -289,15 +342,18 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 
   <div class="tp" id="t-jk" role="tabpanel">
     <p class="tpl"><span class="en">Authorized US distributor of the full Jackery line for government, military, schools, enterprise, nonprofits and other organizational buyers.</span><span class="zh">Jackery 全线产品美国授权分销商，服务政府、军方、学校、企业、非营利组织等机构买家。</span></p>
+    <h3 class="pw"><span class="en">Partnering with Jackery, we are proud to work with</span><span class="zh">作为 Jackery 合作伙伴，我们荣幸地服务于</span></h3>
     <div class="seg">
       <span class="en">International humanitarian NGO</span><span class="zh">国际人道主义 NGO</span>
-      <span class="en">County emergency management</span><span class="zh">县级应急管理部门</span>
-      <span class="en">Public health departments</span><span class="zh">公共卫生部门</span>
+      <span class="en">Federal home healthcare provider</span><span class="zh">联邦居家医疗服务机构</span>
+      <span class="en">NFL franchise foundation</span><span class="zh">NFL 球队官方基金会</span>
+      <span class="en">Technology resellers (VARs)</span><span class="zh">科技产品增值经销商</span>
       <span class="en">US federal defense units</span><span class="zh">美国联邦国防单位</span>
+      <span class="en">County emergency management</span><span class="zh">县级应急管理部门</span>
+      <span class="en">Departments of public health</span><span class="zh">公共卫生部门</span>
       <span class="en">Colleges</span><span class="zh">高校</span>
-      <span class="en">Home healthcare provider</span><span class="zh">居家医疗服务机构</span>
-      <span class="en">Technology resellers</span><span class="zh">科技产品经销商</span>
     </div>
+    <p class="small" style="margin-top:10px"><a href="#impact"><span class="en">See how our partners put Jackery to work</span><span class="zh">看看合作伙伴如何使用 Jackery</span></a></p>
     <div class="jkgrid">
       <div class="prods" id="prods"></div>
       <aside class="cart" id="cart" aria-live="polite"></aside>
