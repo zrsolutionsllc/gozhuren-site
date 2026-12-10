@@ -358,7 +358,12 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .mcard p{color:var(--mute)}.mcard .seg{margin-top:0}.mcard .seg span{background:var(--soft)}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ticks li{padding-left:28px;position:relative}
 .ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--green);-webkit-mask:radial-gradient(circle,#000 60%,transparent 62%);}
-.mcpic{background:var(--bg);border-radius:var(--r);display:grid;place-items:center;padding:20px}.mcpic svg{width:100%;max-width:360px;height:auto}
+.mcbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mcp{position:relative;background:var(--bg);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.mcp img{width:100%;height:150px;object-fit:contain;border-radius:14px;background:var(--soft);mix-blend-mode:multiply}
+.mcp b{font-size:15px;line-height:1.3}.mcp:hover b{color:var(--blue)}
+.mcp .bsell{position:absolute;top:22px;left:22px;z-index:1;background:var(--amber);color:#0f1630;font-weight:800;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px}
+.mcbtns{display:flex;flex-wrap:wrap;gap:10px}
 .shops{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:620px}
 .shop{background:var(--bg);border-radius:var(--r);min-height:180px;text-decoration:none;display:grid;place-items:center;position:relative;transition:transform .2s,box-shadow .2s}
 .shop::after{content:"\2197";position:absolute;top:16px;right:20px;font-size:20px;font-weight:700;color:var(--mute);opacity:.7}
@@ -366,7 +371,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .slogo{display:flex;align-items:center;gap:14px}
 .slogo .mark{width:48px;height:54px;color:var(--ink)}
 .slogo .st b{font-size:clamp(19px,1.8vw,24px);font-weight:700}
-@media(max-width:760px){.tabs{gap:6px}.tab{padding:12px}.tab b{font-size:15.5px}.tab>span{font-size:12.5px}.mcg,.shops{grid-template-columns:minmax(0,1fr)}.mcpic{display:none}}
+@media(max-width:760px){.tabs{gap:6px}.tab{padding:12px}.tab b{font-size:15.5px}.tab>span{font-size:12.5px}.mcg,.shops{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.jkgrid{grid-template-columns:minmax(0,1fr)}.cart{position:static}}
 @media(max-width:560px){.prods{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -412,9 +417,9 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
           <li><span class="en">Drop-ship options from US stock — no inventory needed</span><span class="zh">可从美国库存直接代发——无需囤货</span></li>
           <li><span class="en">One vendor account for setup, ordering and returns</span><span class="zh">一个供应商账户搞定开户、下单与退货</span></li>
         </ul>
-        <button class="btn" id="mcAsk"><span class="en">Request wholesale info</span><span class="zh">获取批发信息</span></button>
+        <div class="mcbtns"><a class="btn" href="https://zhuren.myshopify.com/collections/momcozy"><span class="en">Shop all Momcozy products</span><span class="zh">查看全部 Momcozy 产品</span></a><button class="btn ghost" id="mcAsk"><span class="en">Request wholesale info</span><span class="zh">获取批发信息</span></button></div>
       </div>
-      <div class="mcpic" aria-hidden="true"><svg viewBox="0 0 320 240"><circle cx="160" cy="120" r="100" fill="#ff7aa8" opacity=".16"/><rect x="92" y="70" width="56" height="120" rx="22" fill="#fff"/><rect x="100" y="52" width="40" height="26" rx="10" fill="#ff7aa8"/><path d="M104 120h32M104 140h32M104 160h32" stroke="#ff7aa8" stroke-width="4" stroke-linecap="round" opacity=".5"/><ellipse cx="210" cy="140" rx="46" ry="52" fill="#fff"/><ellipse cx="210" cy="140" rx="24" ry="28" fill="#ff7aa8" opacity=".5"/><circle cx="210" cy="140" r="9" fill="#fff"/><ellipse cx="160" cy="206" rx="90" ry="8" fill="var(--rule)"/></svg></div>
+      <div class="mcbs"><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-air-1-ultra-slim-breast-pump"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/MomcozyAir1Ultra-slimBreastPump_1.png?v=1796930635&amp;width=400" alt="Momcozy Air 1 Ultra-slim Breast Pump" width="200" height="200" loading="lazy"><b>Air 1 Ultra-slim Breast Pump</b></a><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-m5-smart-wearable-breast-pump"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/1_b8f691a7-6acf-44dc-acbc-ed6bf82e8a9d.jpg?v=1796930636&amp;width=400" alt="Momcozy M5 Smart Wearable Breast Pump" width="200" height="200" loading="lazy"><b>M5 Smart Wearable Breast Pump</b></a><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-s12-pro-quick-wearable-breast-pump"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/1.1_a787cf6f-0656-44dc-86e9-0a4f75846cbc.jpg?v=1796930637&amp;width=400" alt="Momcozy S12 Pro Quick Wearable Breast Pump" width="200" height="200" loading="lazy"><b>S12 Pro Quick Wearable Breast Pump</b></a><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-kleanpal-pro-bottle-washer-sterilizer"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/untitled_design_7_1.webp?v=1796930638&amp;width=400" alt="Momcozy KleanPal Pro Bottle Washer &amp; Sterilizer" width="200" height="200" loading="lazy"><b>KleanPal Pro Bottle Washer &amp; Sterilizer</b></a></div>
     </div>
   </div>
 
@@ -747,7 +752,7 @@ $('#copyMsg').addEventListener('click',async()=>{try{await navigator.clipboard.w
 
 
 /* ---------- buy tabs ---------- */
-$('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(e.isTrusted&&t.dataset.tab==='t-jk'&&t.getAttribute('aria-selected')==='true'){location.href=SHOP+'/collections/jackery';return}$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$$('.tp').forEach(p=>p.hidden=p.id!==t.dataset.tab)});
+$('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(e.isTrusted&&t.getAttribute('aria-selected')==='true'&&(t.dataset.tab==='t-jk'||t.dataset.tab==='t-mc')){location.href=SHOP+(t.dataset.tab==='t-jk'?'/collections/jackery':'/collections/momcozy');return}$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$$('.tp').forEach(p=>p.hidden=p.id!==t.dataset.tab)});
 $('#mcAsk').addEventListener('click',()=>{if(ONLY){location.href='mailto:sales@gozhuren.com?subject='+encodeURIComponent('Momcozy wholesale inquiry');return}const b=$('.role button[data-role=buyer]');b.click();F.elements.cat.value='Momcozy wholesale';if(!F.elements.msg.value)F.elements.msg.value=lang==='zh'?'我们是零售商，想了解 Momcozy 的批发价格和代发方式。门店类型 / 所在地：':'We are a retailer interested in Momcozy wholesale pricing and drop-ship. Store type / location: ';$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* ---------- nav + language ---------- */
