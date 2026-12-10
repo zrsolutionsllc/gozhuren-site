@@ -337,6 +337,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .cart{background:var(--bg);border-radius:var(--r);padding:26px;position:sticky;top:100px}
 .cart ul{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
 .cart li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);align-items:center}
+.cart .cqw{display:flex;align-items:center;gap:6px;flex:none}.cart .cq{width:62px;min-height:36px;border:1.5px solid var(--rule);border-radius:10px;padding:4px 8px;font:inherit;font-size:14px;background:#fff}
 .cart li button{font:inherit;font-size:13.5px;font-weight:700;border:0;background:none;color:var(--red);cursor:pointer;min-height:36px}
 .cart .empty{color:var(--mute);font-size:15px;margin:14px 0;padding:18px;border-radius:16px;border:1.5px dashed var(--rule)}
 .cart .acts{display:flex;flex-wrap:wrap;gap:8px}
@@ -666,19 +667,24 @@ const card=p=>`<div class="prod"><div class="pic"><span class="bsell">${B({en:'B
 $('#prods').innerHTML=PRODS.filter(p=>BR(p)==='Jackery').map(card).join('');
 $('#prods-mc').innerHTML=PRODS.filter(p=>BR(p)==='Momcozy').map(card).join('');
 $$('#prods,#prods-mc').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add,q=Math.max(1,parseInt($('#q-'+id).value)||1);cart[id]=(cart[id]||0)+q;store.set('zr-cart',JSON.stringify(cart));renderCart();goQuote()}));
-function goQuote(){setRole('buyer');const bs=new Set(Object.keys(cart).map(id=>PRODS.find(p=>p.id===id)).filter(Boolean).map(BR));F.elements.brand.value=bs.size>1?'2':bs.has('Momcozy')?'1':'0';F.elements.msg.value=quoteText();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}
-const pn=id=>{const p=PRODS.find(x=>x.id===id);return p?`${BR(p)} ${p.n.replace('&amp;','&')}`:id};
+const okId=id=>PRODS.some(p=>p.id===id)||id.startsWith('x:');
+const brOf=id=>id.startsWith('x:')?id.slice(2).split('|')[0]:BR(PRODS.find(p=>p.id===id));
+function goQuote(){setRole('buyer');const bs=new Set(Object.keys(cart).filter(okId).map(brOf));F.elements.brand.value=bs.size>1?'2':bs.has('Momcozy')?'1':'0';F.elements.msg.value=quoteText();lastQ=F.elements.msg.value;F.dispatchEvent(new Event('input'));$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+const pn=id=>{if(id.startsWith('x:'))return id.slice(2).split('|').slice(1).join('|');const p=PRODS.find(x=>x.id===id);return p?`${BR(p)} ${p.n.replace('&amp;','&')}`:id};
 function quoteText(){
-  const lines=Object.entries(cart).filter(([id])=>PRODS.some(p=>p.id===id)).map(([id,q])=>`- ${pn(id)} × ${q}`);
+  const lines=Object.entries(cart).filter(([id])=>okId(id)).map(([id,q])=>`- ${pn(id)} × ${q}`);
   return `${lines.join('\n')}\n\nPurchase order / tax-exempt status (if any):\n`;
 }
 function renderCart(){
-  const ids=Object.keys(cart).filter(k=>PRODS.some(p=>p.id===k));
-  const body=ids.length?`<ul>${ids.map(id=>`<li><span>${esc(pn(id))} <b>× ${cart[id]}</b></span><button data-rm="${id}">${B({en:'Remove',zh:'移除'})}</button></li>`).join('')}</ul><div class="acts"><button class="btn rqQ">${B({en:'Request this quote',zh:'提交询价'})}</button><button class="btn ghost cpQ">${B({en:'Copy list',zh:'复制清单'})}</button></div><p class="small cpMsg">${B({en:'We reply with pricing and lead time.',zh:'我们会回复报价与交期。'})}</p>`:`<p class="empty">${B({en:'Your quote list is empty. Add products to request volume pricing.',zh:'询价单为空。添加产品，获取批量采购报价。'})}</p>`;
+  const ids=Object.keys(cart).filter(okId);
+  const body=ids.length?`<ul>${ids.map(id=>`<li><span>${esc(pn(id))}</span><span class="cqw"><input class="cq" type="number" min="1" value="${cart[id]}" data-q="${esc(id)}" aria-label="Quantity"><button data-rm="${esc(id)}">${B({en:'Remove',zh:'移除'})}</button></span></li>`).join('')}</ul><div class="acts"><button class="btn rqQ">${B({en:'Request this quote',zh:'提交询价'})}</button><button class="btn ghost cpQ">${B({en:'Copy list',zh:'复制清单'})}</button></div><p class="small cpMsg">${B({en:'We reply with pricing and lead time.',zh:'我们会回复报价与交期。'})}</p>`:`<p class="empty">${B({en:'Your quote list is empty. Add products to request volume pricing.',zh:'询价单为空。添加产品，获取批量采购报价。'})}</p>`;
   $$('.cart').forEach(c=>c.innerHTML=`<h3>${B({en:'Quote list',zh:'询价单'})}</h3>${body}`);
 }
+let lastQ='';
+function syncMsg(){if(role==='buyer'&&(F.elements.msg.value===lastQ||!F.elements.msg.value)){F.elements.msg.value=Object.keys(cart).some(okId)?quoteText():'';lastQ=F.elements.msg.value;F.dispatchEvent(new Event('input'))}}
+$$('.cart').forEach(c=>c.addEventListener('change',e=>{const i=e.target.closest('.cq');if(!i)return;cart[i.dataset.q]=Math.max(1,parseInt(i.value)||1);store.set('zr-cart',JSON.stringify(cart));renderCart();syncMsg()}));
 $$('.cart').forEach(c=>c.addEventListener('click',async e=>{
-  const rm=e.target.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];store.set('zr-cart',JSON.stringify(cart));renderCart();return}
+  const rm=e.target.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];store.set('zr-cart',JSON.stringify(cart));renderCart();syncMsg();return}
   const msg=t=>$$('.cpMsg').forEach(m=>m.innerHTML=B(t));
   if(e.target.closest('.rqQ')){goQuote();return}
   if(e.target.closest('.cpQ')){try{await navigator.clipboard.writeText(quoteText());msg({en:'Copied. Paste it into an email to sales@gozhuren.com.',zh:'已复制，请粘贴到发给 sales@gozhuren.com 的邮件中。'})}catch(err){msg({en:'Copy was blocked — select the list and copy it manually.',zh:'复制被浏览器拦截，请手动选择并复制。'})}}
@@ -731,10 +737,16 @@ $('#brandSel').innerHTML=opts(BRS);$('#qtySel').innerHTML=opts(QTY);$('#needSel'
 let role='brand';
 function setRole(r){role=r;$$('#roleSel button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.role===r));$$('.brandOnly').forEach(x=>x.style.display=r==='brand'?'':'none');$$('.buyerOnly').forEach(x=>x.style.display=r==='buyer'?'':'none')}
 setRole('brand');
-$('#roleSel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRole(b.dataset.role)});
+$('#roleSel').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setRole(b.dataset.role);F.dispatchEvent(new Event('input'))}});
 const F=$('#form');
-try{const d=JSON.parse(store.get('zr-draft')||'{}');for(const k of ['name','company','email','cat','msg'])if(d[k])F.elements[k].value=d[k]}catch(e){}
-F.addEventListener('input',()=>{const d={};for(const k of ['name','company','email','cat','msg'])d[k]=F.elements[k].value;store.set('zr-draft',JSON.stringify(d))});
+try{const d=JSON.parse(store.get('zr-draft')||'{}');for(const k of ['name','company','email','cat','msg','zip','brand','qty','need'])if(d[k])F.elements[k].value=d[k];if(d.role)setRole(d.role)}catch(e){}
+F.addEventListener('input',()=>{const d={role};for(const k of ['name','company','email','cat','msg','zip','brand','qty','need'])d[k]=F.elements[k].value;store.set('zr-draft',JSON.stringify(d))});
+F.addEventListener('change',()=>F.dispatchEvent(new Event('input')));
+/* quote request from a product page: /?quote=Title&brand=Vendor&qty=N#contact */
+(()=>{const u=new URLSearchParams(location.search),t=u.get('quote');if(!t)return;const br=(u.get('brand')||'').trim()||'Other',q=Math.max(1,parseInt(u.get('qty'))||1);
+ const p=PRODS.find(x=>`${BR(x)} ${x.n.replace('&amp;','&')}`.toLowerCase()===t.toLowerCase()),id=p?p.id:`x:${br}|${t}`;
+ cart[id]=(cart[id]||0)+q;store.set('zr-cart',JSON.stringify(cart));renderCart();
+ history.replaceState(null,'',location.pathname+'#contact');goQuote();setTimeout(()=>$('#contact').scrollIntoView(),400)})();
 F.addEventListener('submit',e=>{
   const SH=F.classList.contains('shopify-contact');
   const v=k=>F.elements[k].value.trim();
