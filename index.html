@@ -502,9 +502,9 @@ form .full{grid-column:1/-1}
     </dl>
   </div>
   <form id="form" novalidate>
-    <div class="role" role="group" aria-label="I am">
+    <div class="role" id="roleSel" role="group" aria-label="I am">
       <button type="button" class="chip" data-role="brand" aria-pressed="true" style="--c:var(--blue)"><i></i><span class="en">I'm a brand entering North America</span><span class="zh">我是想进入北美的品牌</span></button>
-      <button type="button" class="chip" data-role="buyer" aria-pressed="false" style="--c:var(--amber)"><i></i><span class="en">I'm buying for an organization</span><span class="zh">我是机构采购方</span></button>
+      <button type="button" class="chip" data-role="buyer" aria-pressed="false" style="--c:var(--amber)"><i></i><span class="en">I'm buying for an organization or store</span><span class="zh">我是机构 / 门店采购方</span></button>
     </div>
     <label><span class="en">Name</span><span class="zh">姓名</span><input name="name" autocomplete="name" required></label>
     <label><span class="en">Company / organization</span><span class="zh">公司 / 机构</span><input name="company" autocomplete="organization" required></label>
@@ -666,7 +666,8 @@ const BR=p=>p.b||'Jackery';
 const card=p=>`<div class="prod"><div class="pic"><span class="bsell">${B({en:'Best seller',zh:'热销'})}</span>${p.img?`<img src="${p.img}" alt="${BR(p)} ${esc(p.n)}" width="320" height="320" loading="lazy">`:ico(p)}</div><h3><a class="plink" href="${SHOP}/products/${p.h}">${BR(p)} ${p.n}</a></h3><p>${B(p.d)}</p><a class="buylink" href="${SHOP}/products/${p.h}">${B({en:'Buy online',zh:'在线购买'})}</a><div class="row"><input class="qty" type="number" min="1" value="1" id="q-${p.id}" aria-label="Quantity"><button class="btn" data-add="${p.id}">${B({en:'Bulk buy quote',zh:'批量采购询价'})}</button></div></div>`;
 $('#prods').innerHTML=PRODS.filter(p=>BR(p)==='Jackery').map(card).join('');
 $('#prods-mc').innerHTML=PRODS.filter(p=>BR(p)==='Momcozy').map(card).join('');
-$$('#prods,#prods-mc').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add,q=Math.max(1,parseInt($('#q-'+id).value)||1);cart[id]=(cart[id]||0)+q;store.set('zr-cart',JSON.stringify(cart));renderCart()}));
+$$('#prods,#prods-mc').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add,q=Math.max(1,parseInt($('#q-'+id).value)||1);cart[id]=(cart[id]||0)+q;store.set('zr-cart',JSON.stringify(cart));renderCart();goQuote()}));
+function goQuote(){$('#roleSel button[data-role=buyer]').click();F.elements.cat.value='Bulk buy quote';F.elements.msg.value=quoteText();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 const pn=id=>{const p=PRODS.find(x=>x.id===id);return p?`${BR(p)} ${p.n.replace('&amp;','&')}`:id};
 function quoteText(){
   const lines=Object.entries(cart).filter(([id])=>PRODS.some(p=>p.id===id)).map(([id,q])=>`- ${pn(id)} × ${q}`);
@@ -680,7 +681,7 @@ function renderCart(){
 $$('.cart').forEach(c=>c.addEventListener('click',async e=>{
   const rm=e.target.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];store.set('zr-cart',JSON.stringify(cart));renderCart();return}
   const msg=t=>$$('.cpMsg').forEach(m=>m.innerHTML=B(t));
-  if(e.target.closest('.rqQ')){$('.role button[data-role=buyer]').click();F.elements.cat.value='Bulk buy quote';F.elements.msg.value=quoteText();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  if(e.target.closest('.rqQ')){goQuote();return}
   if(e.target.closest('.cpQ')){try{await navigator.clipboard.writeText(quoteText());msg({en:'Copied. Paste it into an email to sales@gozhuren.com.',zh:'已复制，请粘贴到发给 sales@gozhuren.com 的邮件中。'})}catch(err){msg({en:'Copy was blocked — select the list and copy it manually.',zh:'复制被浏览器拦截，请手动选择并复制。'})}}
 }));
 
@@ -730,7 +731,7 @@ $('#chBoxes').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" name="ch" v
 const opts=(a)=>a.map((o,i)=>`<option value="${i}" data-en="${esc(o.en)}" data-zh="${esc(o.zh)}">${o.en}</option>`).join('');
 $('#timeSel').innerHTML=opts(TIME);$('#sellSel').innerHTML=opts(SELL);
 let role='brand';
-$('.role').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.role;$$('.role button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.brandOnly').forEach(x=>x.style.display=role==='brand'?'':'none')});
+$('#roleSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.role;$$('#roleSel button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.brandOnly').forEach(x=>x.style.display=role==='brand'?'':'none')});
 const F=$('#form');
 try{const d=JSON.parse(store.get('zr-draft')||'{}');for(const k of ['name','company','email','cat','msg'])if(d[k])F.elements[k].value=d[k]}catch(e){}
 F.addEventListener('input',()=>{const d={};for(const k of ['name','company','email','cat','msg'])d[k]=F.elements[k].value;store.set('zr-draft',JSON.stringify(d))});
@@ -754,7 +755,7 @@ $('#copyMsg').addEventListener('click',async()=>{try{await navigator.clipboard.w
 
 /* ---------- buy tabs ---------- */
 $('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(e.isTrusted&&t.getAttribute('aria-selected')==='true'&&(t.dataset.tab==='t-jk'||t.dataset.tab==='t-mc')){location.href=SHOP+(t.dataset.tab==='t-jk'?'/collections/jackery':'/collections/momcozy');return}$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$$('.tp').forEach(p=>p.hidden=p.id!==t.dataset.tab)});
-$('#mcAsk').addEventListener('click',()=>{if(ONLY){location.href='mailto:sales@gozhuren.com?subject='+encodeURIComponent('Momcozy wholesale inquiry');return}const b=$('.role button[data-role=buyer]');b.click();F.elements.cat.value='Momcozy wholesale';if(!F.elements.msg.value)F.elements.msg.value=lang==='zh'?'我们是零售商，想了解 Momcozy 的批发价格和代发方式。门店类型 / 所在地：':'We are a retailer interested in Momcozy wholesale pricing and drop-ship. Store type / location: ';$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+$('#mcAsk').addEventListener('click',()=>{if(ONLY){location.href='mailto:sales@gozhuren.com?subject='+encodeURIComponent('Momcozy wholesale inquiry');return}const b=$('#roleSel button[data-role=buyer]');b.click();F.elements.cat.value='Momcozy wholesale';if(!F.elements.msg.value)F.elements.msg.value=lang==='zh'?'我们是零售商，想了解 Momcozy 的批发价格和代发方式。门店类型 / 所在地：':'We are a retailer interested in Momcozy wholesale pricing and drop-ship. Store type / location: ';$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* ---------- nav + language ---------- */
 $('#menuBtn').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
