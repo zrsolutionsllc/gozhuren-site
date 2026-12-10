@@ -7,7 +7,13 @@
 <meta name="description" content="End-to-end North American commercialization for global hardware and consumer brands: distribution, marketing, e-commerce, supply chain and after-sales. Authorized distributor of Jackery and Momcozy.">
 {%- if settings.favicon != blank -%}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
 <link rel="canonical" href="{{ canonical_url }}">
-{%- render 'meta-tags' -%}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="Zhuren Solutions — Your ambition, landed in North America.">
+<meta property="og:description" content="End-to-end North American commercialization for global hardware and consumer brands.">
+{%- if settings.share_image != blank -%}<meta property="og:image" content="https:{{ settings.share_image | image_url: width: 1200 }}">{%- elsif page_image -%}<meta property="og:image" content="https:{{ page_image | image_url: width: 1200 }}">{%- endif -%}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
