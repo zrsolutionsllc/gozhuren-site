@@ -84,7 +84,7 @@ html{scroll-padding-top:92px;scroll-behavior:smooth}
       <div class="pop">
         <a href="#buy" data-open="t-jk"><b>Jackery</b><small><span class="en">Power for organizations</span><span class="zh">机构电源采购</span></small></a>
         <a href="#buy" data-open="t-mc"><b>Momcozy</b><small><span class="en">Wholesale for retailers</span><span class="zh">零售商批发</span></small></a>
-        <a href="#buy" data-open="t-shop"><b><span class="en">Shop online</span><span class="zh">网上购买</span></b><small><span class="en">Our store and eBay</span><span class="zh">官方网店与 eBay</span></small></a>
+        <a href="#buy" data-open="t-shop"><b><span class="en">Shop online</span><span class="zh">网上购买</span></b><small><span class="en">Our store on eBay</span><span class="zh">我们的 eBay 店铺</span></small></a>
       </div></div>
     <div class="dd"><button class="ddb" aria-expanded="false"><span class="en">About</span><span class="zh">关于我们</span></button>
       <div class="pop">
@@ -354,7 +354,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ticks li{padding-left:28px;position:relative}
 .ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--green);-webkit-mask:radial-gradient(circle,#000 60%,transparent 62%);}
 .mcpic{background:var(--bg);border-radius:var(--r);display:grid;place-items:center;padding:20px}.mcpic svg{width:100%;max-width:360px;height:auto}
-.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shops{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:620px}
 .shop{background:var(--bg);border-radius:var(--r);min-height:180px;text-decoration:none;display:grid;place-items:center;position:relative;transition:transform .2s,box-shadow .2s}
 .shop::after{content:"\2197";position:absolute;top:16px;right:20px;font-size:20px;font-weight:700;color:var(--mute);opacity:.7}
 .shop:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(15,22,48,.45)}
@@ -414,9 +414,9 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 
   <div class="tp" id="t-shop" role="tabpanel" hidden>
     <div class="shops">
-      <a class="shop" href="https://zhuren.myshopify.com"><span class="slogo"><span class="mark" aria-hidden="true"></span><span class="st"><b><span class="en">Official online store</span><span class="zh">官方网店</span></b></span></span></a>
       <a class="shop" href="https://www.ebay.com/str/zrsolutions"><span class="slogo"><span class="mark" aria-hidden="true"></span><span class="st"><b><span class="en">Check out our store on eBay</span><span class="zh">逛逛我们的 eBay 店铺</span></b></span></span></a>
     </div>
+    <p class="small"><span class="en">Jackery and Momcozy products will be available to order right here on our site soon.</span><span class="zh">Jackery 与 Momcozy 产品即将在本站直接上架销售。</span></p>
   </div>
 </div></section>
 
@@ -495,7 +495,7 @@ form .full{grid-column:1/-1}
     <dl>
       <div><dt><span class="en">Email</span><span class="zh">邮箱</span></dt><dd><a href="mailto:sales@gozhuren.com">sales@gozhuren.com</a></dd></div>
       <div><dt><span class="en">Office</span><span class="zh">办公地址</span></dt><dd>100 N Citrus St, Ste 300, West Covina, CA 91791</dd></div>
-      <div><dt><span class="en">Shop online</span><span class="zh">网上店铺</span></dt><dd><a href="https://zhuren.myshopify.com"><span class="en">Online store</span><span class="zh">官方网店</span></a> · <a href="https://www.ebay.com/str/zrsolutions"><span class="en">Our store on eBay</span><span class="zh">我们的 eBay 店铺</span></a></dd></div>
+      <div><dt><span class="en">Shop online</span><span class="zh">网上店铺</span></dt><dd><a href="https://www.ebay.com/str/zrsolutions"><span class="en">Our store on eBay</span><span class="zh">我们的 eBay 店铺</span></a></dd></div>
     </dl>
   </div>
   <form id="form" novalidate>
