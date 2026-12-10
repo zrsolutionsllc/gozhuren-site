@@ -381,6 +381,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 
   <div class="tp" id="t-jk" role="tabpanel">
     <p class="tpl"><span class="en">Authorized US distributor of the full Jackery line for government, military, schools, enterprise, nonprofits and other organizational buyers.</span><span class="zh">Jackery 全线产品美国授权分销商，服务政府、军方、学校、企业、非营利组织等机构买家。</span></p>
+    <p class="tpl"><a class="btn" href="https://zhuren.myshopify.com/collections/jackery"><span class="en">Shop all Jackery products</span><span class="zh">查看全部 Jackery 产品</span></a></p>
     <h3 class="pw"><span class="en">Partnering with Jackery, we are proud to work with</span><span class="zh">作为 Jackery 合作伙伴，我们荣幸地服务于</span></h3>
     <div class="seg">
       <span class="en">International humanitarian NGO</span><span class="zh">国际人道主义 NGO</span>
@@ -746,7 +747,7 @@ $('#copyMsg').addEventListener('click',async()=>{try{await navigator.clipboard.w
 
 
 /* ---------- buy tabs ---------- */
-$('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$$('.tp').forEach(p=>p.hidden=p.id!==t.dataset.tab)});
+$('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(e.isTrusted&&t.dataset.tab==='t-jk'&&t.getAttribute('aria-selected')==='true'){location.href=SHOP+'/collections/jackery';return}$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$$('.tp').forEach(p=>p.hidden=p.id!==t.dataset.tab)});
 $('#mcAsk').addEventListener('click',()=>{if(ONLY){location.href='mailto:sales@gozhuren.com?subject='+encodeURIComponent('Momcozy wholesale inquiry');return}const b=$('.role button[data-role=buyer]');b.click();F.elements.cat.value='Momcozy wholesale';if(!F.elements.msg.value)F.elements.msg.value=lang==='zh'?'我们是零售商，想了解 Momcozy 的批发价格和代发方式。门店类型 / 所在地：':'We are a retailer interested in Momcozy wholesale pricing and drop-ship. Store type / location: ';$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* ---------- nav + language ---------- */
