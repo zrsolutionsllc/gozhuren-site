@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhuren Solutions — Your ambition, landed in North America.</title>
+<meta name="description" content="End-to-end North American commercialization for global hardware and consumer brands: distribution, marketing, e-commerce, supply chain and after-sales. Authorized distributor of Jackery and Momcozy.">
+{%- if settings.favicon != blank -%}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
+<link rel="canonical" href="{{ canonical_url }}">
+{%- render 'meta-tags' -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+{{ content_for_header }}
+</head>
+<body>
+{{ content_for_layout }}
+</body>
+</html>

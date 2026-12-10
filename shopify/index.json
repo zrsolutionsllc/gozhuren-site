@@ -1,0 +1,7 @@
+{
+  "layout": "zhuren",
+  "sections": {
+    "main": { "type": "zhuren-home", "settings": {} }
+  },
+  "order": ["main"]
+}

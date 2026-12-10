@@ -111,7 +111,15 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .stage .lede{color:var(--mute);max-width:58ch}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
 .hgrid .hside .lede{margin-top:0}
-@media(max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr);gap:0}.hgrid .hside .lede{margin-top:18px}}
+@media(max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr);gap:0}.hgrid .hside .pos{margin-top:22px}}
+.pos{font-weight:700;font-size:clamp(17px,1.4vw,20px);line-height:1.35;margin-bottom:10px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.path{display:flex;flex-direction:column;gap:4px;padding:16px 44px 16px 18px;border-radius:20px;background:var(--bg);text-decoration:none;position:relative;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.path::after{content:"\2192";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--blue);font-size:20px}
+.path b{font-size:18px}.path>span{font-size:14px;color:var(--mute)}
+.path:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+.path.buy{background:color-mix(in srgb,var(--amber) 16%,var(--bg))}.path.buy:hover{box-shadow:inset 0 0 0 2px #d99a00}.path.buy::after{color:#b37a00}
+@media(max-width:480px){.paths{grid-template-columns:minmax(0,1fr)}}
 .stage .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .map{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;margin-top:clamp(36px,5vw,64px)}
 .mapbox{border-radius:26px;padding:10px;background:linear-gradient(160deg,#16225e,#0d1645);box-shadow:0 24px 50px -28px rgba(13,22,69,.55)}
@@ -133,19 +141,19 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .panel .proof{font-size:15px;color:#5a6380;margin-top:auto}.panel .proof b{color:#0f1630}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage .acts .btn{flex:1 1 100%}}
-.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:16px;border-radius:22px;overflow:hidden;background:var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:16px;border-radius:22px;overflow:hidden;background:var(--rule)}
 .facts div{background:color-mix(in srgb,var(--bg) 78%,transparent);padding:18px 20px}
 .facts b{display:block;font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .facts span{font-size:14px;color:var(--mute)}
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="stage" id="top"><div class="wrap">
   <span class="pill"><i>✓</i><span class="en">Free first conversation · honest feasibility assessment</span><span class="zh">首次沟通免费 · 真实的可行性评估</span></span>
   <div class="hgrid"><div><h1><span class="en">Your ambition, landed in North America.</span><span class="zh">让你的雄心，在北美落地。</span></h1><p class="tagline"><span class="en">One seamless team. Every link.</span><span class="zh">一支团队，打通每一环。</span></p></div>
-  <div class="hside"><p class="lede"><span class="en">We manage your full U.S. and Canada commercial footprint: Distribution, Marketing, E-commerce, Supply chain, and After-sales.</span><span class="zh">我们全面打理你在美国和加拿大的商业布局：渠道分销、市场营销、电商运营、供应链与售后服务。</span></p>
-  <div class="acts">
-    <a class="btn" href="#contact"><span class="en">Tell us your North American plan</span><span class="zh">聊聊你的北美计划</span></a>
-    <a class="btn ghost" href="#check" style="background:color-mix(in srgb,var(--bg) 60%,transparent)"><span class="en">Take the 2-minute readiness check</span><span class="zh">2 分钟准备度自测</span></a>
+  <div class="hside"><p class="pos"><span class="en">End-to-end North American commercialization for global hardware and consumer brands.</span><span class="zh">为全球硬件与消费品牌提供端到端的北美商业化服务。</span></p><p class="lede"><span class="en">We manage your full U.S. and Canada commercial footprint: Distribution, Marketing, E-commerce, Supply chain, and After-sales.</span><span class="zh">我们全面打理你在美国和加拿大的商业布局：渠道分销、市场营销、电商运营、供应链与售后服务。</span></p>
+  <div class="paths">
+    <a class="path" href="#services"><b><span class="en">For Brands</span><span class="zh">品牌方</span></b><span><span class="en">Market entry for brands coming to the US and Canada</span><span class="zh">进入美加市场的品牌落地服务</span></span></a>
+    <a class="path buy" href="#buy"><b><span class="en">For Buyers</span><span class="zh">采购方</span></b><span><span class="en">Wholesale and institutional orders: Jackery, Momcozy</span><span class="zh">批发与机构采购：Jackery、Momcozy</span></span></a>
   </div></div></div>
   <div class="map" id="services">
     <div class="mapbox">
@@ -155,11 +163,9 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
   <div class="facts">
-    <div><b>2024</b><span class="en">Founded in California</span><span class="zh">成立于加州</span></div>
-    <div><b>50+</b><span class="en">Years of combined NA retail experience</span><span class="zh">年北美零售市场合计经验</span></div>
-    <div><b>5</b><span class="en">Services, one loop</span><span class="zh">项服务，一个闭环</span></div>
-    <div><b>4</b><span class="en">US marketplaces run</span><span class="zh">个美国电商平台</span></div>
-    <div><b>5</b><span class="en">Partner warehouse hubs, US + Canada</span><span class="zh">个美加合作仓储节点</span></div>
+    <div><b>50+</b><span class="en">Years of combined North American retail leadership</span><span class="zh">年北美零售市场合计经验</span></div>
+    <div><b>5</b><span class="en">US &amp; Canada warehouse hubs</span><span class="zh">个美加仓储节点</span></div>
+    <div><b>4</b><span class="en">Major US marketplaces managed</span><span class="zh">个美国主流电商平台运营经验</span></div>
   </div>
 </div></section>
 
@@ -436,8 +442,8 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 </style>
 <section class="band" id="team"><div class="wrap">
   <div class="story">
-    <div><span class="mark" aria-hidden="true"></span><h2><span class="en">Great products shouldn't stop at the border.</span><span class="zh">好产品，不该止步于国门之外。</span></h2></div>
-    <p class="why"><span class="en">Zhuren was founded by three operators who share one belief: there are remarkable products out there that never reach North American users — not because they aren't good enough, but because their makers don't know how to land them here. Together we bring <b>more than 50 years in the North American retail market</b>, and we put every one of them to work shortening the road from factory to shelf.</span><span class="zh">Zhuren 由三位理念相同的实战派共同创立。我们相信：有太多优秀的产品，不是不够好，而是不知道如何在北美落地，因此一直没能走到北美用户手中。三位创始人合计拥有<b>超过 50 年的北美零售市场经验</b>，我们要把这些经验全部用上，帮品牌把从工厂到货架的路走得更快。</span></p>
+    <div><span class="mark" aria-hidden="true"></span><h2><span class="en">Fifty years of North American retail, working for your brand.</span><span class="zh">50 余年北美零售经验，为你的品牌所用。</span></h2></div>
+    <p class="why"><span class="en">Zhuren was founded by three operators with a shared conviction: many excellent products never reach North American users — not for lack of quality, but for lack of a proven route to market. With <b>more than 50 years of combined North American retail experience</b>, we reduce launch risk, keep brands compliant and shorten time to shelf.</span><span class="zh">Zhuren 由三位理念相同的实战派共同创立。我们相信：有太多优秀的产品，不是不够好，而是不知道如何在北美落地，因此一直没能走到北美用户手中。三位创始人合计拥有<b>超过 50 年的北美零售市场经验</b>，我们用这些经验帮助品牌降低上市风险、确保合规，并缩短从工厂到货架的时间。</span></p>
   </div>
   <div class="fdrs" id="fdrs"></div>
 </div></section>
@@ -522,7 +528,7 @@ footer .brand .mark{width:26px;height:30px}
 </style>
 <footer class="band" style="padding-block:34px"><div class="wrap">
   <span class="brand"><span class="mark" aria-hidden="true"></span><span class="en">Your ambition, landed in North America. One seamless team. Every link.</span><span class="zh">让你的雄心，在北美落地。一支团队，打通每一环。</span></span>
-  <span>© 2026 Zhuren Solutions LLC · <a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  <span>© 2026 Zhuren Solutions LLC · <a href="/policies/privacy-policy">Privacy</a> · <a href="/policies/terms-of-service">Terms</a></span>
 </div></footer>
 
 <script>
@@ -610,10 +616,14 @@ $('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function renderRes(){
   const done=ans.filter(a=>a!==null).length,yes=ans.filter(a=>a===1).length,r=$('#res');
   if(!done){r.style.setProperty('--c','var(--rule)');r.innerHTML=`<div class="head"><div class="ring" style="--p:0"><b>0/6</b></div><div><p class="sub">${B({en:'Your result',zh:'你的结果'})}</p><p class="big">${B({en:'Answer the questions',zh:'请先作答'})}</p></div></div><p class="note">${B({en:'Your result and a fix list appear here as you go.',zh:'作答过程中，结果和待办清单会显示在这里。'})}</p>`;return}
-  const v=yes>=6?{c:'var(--green)',t:{en:'Ready to launch',zh:'可以上市'},s:{en:'Book a call and we’ll build the entry plan.',zh:'预约沟通，我们一起制定进入方案。'}}:yes>=4?{c:'var(--amber)',t:{en:'Close — fix these first',zh:'接近了——先补齐这些'},s:{en:'Most brands at this stage launch within one or two quarters.',zh:'处于这个阶段的品牌，通常在一到两个季度内可以上市。'}}:{c:'var(--red)',t:{en:'Not yet',zh:'还不是时候'},s:{en:'Better to hear it now than after the first PO. We can help with the groundwork.',zh:'现在知道，好过首单之后才知道。基础工作我们可以帮忙。'}};
+  const gap=ans[0]===0||ans[2]===0;
+  const v=gap?{c:'var(--red)',t:{en:'Compliance / logistics gap',zh:'合规 / 物流缺口'},s:{en:'Close certification and returns first. Retailers and marketplaces check these before anything else. We can coordinate testing and set up returns and after-sales.',zh:'先补齐认证和退货体系。零售商和电商平台都会最先审核这两项。我们可以协调认证测试，并搭建退货与售后。'}}
+   :yes===6?{c:'var(--green)',t:{en:'Retail-ready',zh:'具备零售条件'},s:{en:'You can pitch national and specialty retail now. Next step: line review preparation and your first retail account.',zh:'现在就可以对接全国性零售和专业零售。下一步：准备产品评审，拿下第一个零售客户。'}}
+   :{c:'var(--amber)',t:{en:'Marketplace-first',zh:'先做电商平台'},s:{en:'Launch on Amazon and other marketplaces while you close the gaps below, then move into retail.',zh:'先在 Amazon 等电商平台上市，同时补齐下面几项，再进入线下零售。'}};
+  const partial=done<6?`<p class="note">${B({en:'Provisional — answer all six for a final diagnosis.',zh:'初步结果——回答全部六题后得出最终诊断。'})}</p>`:'';
   const tips=QS.filter((x,i)=>ans[i]===0).map(x=>`<li>${B(x.tip)}</li>`).join('');
   r.style.setProperty('--c',v.c);
-  r.innerHTML=`<div class="head"><div class="ring" style="--p:${yes/6*100}"><b>${yes}/6</b></div><div><p class="sub">${B({en:`${done} of 6 answered`,zh:`已回答 ${done}/6`})}</p><p class="big">${B(v.t)}</p></div></div><p class="note" style="color:var(--ink)">${B(v.s)}</p>${tips?`<ul>${tips}</ul>`:''}<p style="margin-top:18px"><a class="btn" href="${CONTACT}">${B({en:'Discuss my result',zh:'和我们聊聊结果'})}</a></p>`;
+  r.innerHTML=`<div class="head"><div class="ring" style="--p:${yes/6*100}"><b>${yes}/6</b></div><div><p class="sub">${B({en:'Diagnosis',zh:'诊断结果'})}</p><p class="big">${B(v.t)}</p></div></div><p class="note" style="color:var(--ink)">${B(v.s)}</p>${partial}${tips?`<ul>${tips}</ul>`:''}<p style="margin-top:18px"><a class="btn" href="${CONTACT}">${B({en:'Discuss my result',zh:'和我们聊聊结果'})}</a></p>`;
 }
 
 /* ---------- cases ---------- */
@@ -651,11 +661,12 @@ function quoteText(){
 }
 function renderCart(){
   const ids=Object.keys(cart).filter(k=>PRODS.some(p=>p.id===k)),c=$('#cart');
-  const body=ids.length?`<ul>${ids.map(id=>`<li><span>${esc(PRODS.find(p=>p.id===id).n)} <b>× ${cart[id]}</b></span><button data-rm="${id}">${B({en:'Remove',zh:'移除'})}</button></li>`).join('')}</ul><div class="acts"><button class="btn" id="cpQ">${B({en:'Copy quote request',zh:'复制询价单'})}</button><a class="btn ghost" href="mailto:sales@gozhuren.com?subject=${encodeURIComponent('Jackery quote request')}&body=${encodeURIComponent(quoteText())}">${B({en:'Email it',zh:'邮件发送'})}</a></div><p class="small" id="cpMsg">${B({en:'Send to sales@gozhuren.com — we reply with pricing and lead time.',zh:'发送至 sales@gozhuren.com，我们会回复报价与交期。'})}</p>`:`<p class="empty">${B({en:'Your quote list is empty. Add products to request pricing for your organization.',zh:'询价单为空。添加产品，为你的机构获取报价。'})}</p>`;
+  const body=ids.length?`<ul>${ids.map(id=>`<li><span>${esc(PRODS.find(p=>p.id===id).n)} <b>× ${cart[id]}</b></span><button data-rm="${id}">${B({en:'Remove',zh:'移除'})}</button></li>`).join('')}</ul><div class="acts"><button class="btn" id="rqQ">${B({en:'Request this quote',zh:'提交询价'})}</button><button class="btn ghost" id="cpQ">${B({en:'Copy list',zh:'复制清单'})}</button></div><p class="small" id="cpMsg">${B({en:'We reply with pricing and lead time.',zh:'我们会回复报价与交期。'})}</p>`:`<p class="empty">${B({en:'Your quote list is empty. Add products to request pricing for your organization.',zh:'询价单为空。添加产品，为你的机构获取报价。'})}</p>`;
   c.innerHTML=`<h3>${B({en:'Quote list',zh:'询价单'})}</h3>${body}`;
 }
 $('#cart').addEventListener('click',async e=>{
   const rm=e.target.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];store.set('zr-cart',JSON.stringify(cart));renderCart();return}
+  if(e.target.closest('#rqQ')){$('.role button[data-role=buyer]').click();F.elements.cat.value='Jackery quote';F.elements.msg.value=quoteText();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
   if(e.target.closest('#cpQ')){try{await navigator.clipboard.writeText(quoteText());$('#cpMsg').innerHTML=B({en:'Copied. Paste it into an email to sales@gozhuren.com.',zh:'已复制，请粘贴到发给 sales@gozhuren.com 的邮件中。'})}catch(err){$('#cpMsg').innerHTML=B({en:'Copy was blocked — select the list and copy it manually.',zh:'复制被浏览器拦截，请手动选择并复制。'})}}
 });
 
@@ -706,13 +717,16 @@ const F=$('#form');
 try{const d=JSON.parse(store.get('zr-draft')||'{}');for(const k of ['name','company','email','cat','msg'])if(d[k])F.elements[k].value=d[k]}catch(e){}
 F.addEventListener('input',()=>{const d={};for(const k of ['name','company','email','cat','msg'])d[k]=F.elements[k].value;store.set('zr-draft',JSON.stringify(d))});
 F.addEventListener('submit',e=>{
-  e.preventDefault();const v=k=>F.elements[k].value.trim();
-  if(!v('name')||!v('company')||!/^\S+@\S+\.\S+$/.test(v('email'))){$('#err').innerHTML=B({en:'Add your name, company and a valid email to continue.',zh:'请填写姓名、公司和有效邮箱。'});return}
+  const SH=F.classList.contains('shopify-contact');
+  const v=k=>F.elements[k].value.trim();
+  if(!v('name')||!v('company')||!/^\S+@\S+\.\S+$/.test(v('email'))){e.preventDefault();$('#err').innerHTML=B({en:'Add your name, company and a valid email to continue.',zh:'请填写姓名、公司和有效邮箱。'});return}
+  if(!SH)e.preventDefault();
   $('#err').textContent='';
   const chs=$$('#chBoxes input:checked').map(x=>CH[x.value].en).join(', ')||'—';
   const txt=role==='brand'
    ?`Name: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nCategory: ${v('cat')||'—'}\nTarget channels: ${chs}\nTimeline: ${TIME[F.elements.time.value].en}\nSelling in North America: ${SELL[F.elements.selling.value].en}\n\nWhat we need help with:\n${v('msg')||'—'}`
    :`Name: ${v('name')}\nOrganization: ${v('company')}\nEmail: ${v('email')}\nProducts needed: ${v('cat')||'—'}\n\nDetails:\n${v('msg')||'—'}`;
+  if(SH){$('#cName').value=v('name');$('#cEmail').value=v('email');$('#cBody').value=(role==='brand'?'[Brand inquiry]\n':'[Buyer inquiry]\n')+txt;store.set('zr-draft','{}');return}
   $('#outText').textContent=txt;
   $('#mailMsg').href=`mailto:sales@gozhuren.com?subject=${encodeURIComponent((role==='brand'?'North America plan — ':'Organization purchase — ')+v('company'))}&body=${encodeURIComponent(txt)}`;
   $('#out').classList.add('show');
@@ -740,6 +754,7 @@ function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.docu
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
 renderChips();renderPanel();renderRes();renderCases();renderCart();
+if(/contact_posted=true/.test(location.search)){const c=$('#contact');if(c)setTimeout(()=>c.scrollIntoView(),300)}
 setLang(document.documentElement.dataset.fix||store.get('zr-lang')||((navigator.language||'').startsWith('zh')?'zh':'en'));
 }
 </script>
