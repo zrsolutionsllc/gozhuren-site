@@ -352,18 +352,9 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .tab{font:inherit;text-align:left;border:0;cursor:pointer;border-radius:20px;padding:16px 18px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 0 0 1.5px transparent}
 .tab b{font-size:18px}.tab>span{font-size:14px;color:var(--mute);font-weight:600}
 .tab[aria-selected=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c),0 10px 24px -16px rgba(15,22,48,.4)}
-.tp{margin-top:18px}.tpl{color:var(--mute);max-width:70ch}
-.mcg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
-.mcard{background:var(--bg);border-radius:var(--r);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.mcard p{color:var(--mute)}.mcard .seg{margin-top:0}.mcard .seg span{background:var(--soft)}
+.tp{margin-top:18px}.tlink{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer}.tpl{color:var(--mute);max-width:70ch}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ticks li{padding-left:28px;position:relative}
 .ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--green);-webkit-mask:radial-gradient(circle,#000 60%,transparent 62%);}
-.mcbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.mcp{position:relative;background:var(--bg);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
-.mcp img{width:100%;height:150px;object-fit:contain;border-radius:14px;background:var(--soft);mix-blend-mode:multiply}
-.mcp b{font-size:15px;line-height:1.3}.mcp:hover b{color:var(--blue)}
-.mcp .bsell{position:absolute;top:22px;left:22px;z-index:1;background:var(--amber);color:#0f1630;font-weight:800;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px}
-.mcbtns{display:flex;flex-wrap:wrap;gap:10px}
 .shops{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:620px}
 .shop{background:var(--bg);border-radius:var(--r);min-height:180px;text-decoration:none;display:grid;place-items:center;position:relative;transition:transform .2s,box-shadow .2s}
 .shop::after{content:"\2197";position:absolute;top:16px;right:20px;font-size:20px;font-weight:700;color:var(--mute);opacity:.7}
@@ -371,7 +362,7 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
 .slogo{display:flex;align-items:center;gap:14px}
 .slogo .mark{width:48px;height:54px;color:var(--ink)}
 .slogo .st b{font-size:clamp(19px,1.8vw,24px);font-weight:700}
-@media(max-width:760px){.tabs{gap:6px}.tab{padding:12px}.tab b{font-size:15.5px}.tab>span{font-size:12.5px}.mcg,.shops{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.tabs{gap:6px}.tab{padding:12px}.tab b{font-size:15.5px}.tab>span{font-size:12.5px}.shops{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.jkgrid{grid-template-columns:minmax(0,1fr)}.cart{position:static}}
 @media(max-width:560px){.prods{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -401,26 +392,27 @@ html[data-lang=zh] .stage h1{max-width:11em;letter-spacing:0;line-height:1.12}
     <p class="small" style="margin-top:10px"><a href="#impact"><span class="en">See how our partners put Jackery to work</span><span class="zh">看看合作伙伴如何使用 Jackery</span></a></p>
     <div class="jkgrid">
       <div class="prods" id="prods"></div>
-      <aside class="cart" id="cart" aria-live="polite"></aside>
+      <aside class="cart" aria-live="polite"></aside>
     </div>
     <p class="small allj"><a class="btn ghost" href="https://zhuren.myshopify.com/collections/jackery"><span class="en">View all Jackery products</span><span class="zh">查看全部 Jackery 产品</span></a> <span class="en">Need a model not listed? Ask about any product in the Jackery range.</span><span class="zh">没有你要的型号？Jackery 全系产品均可询价。</span></p>
   </div>
 
   <div class="tp" id="t-mc" role="tabpanel" hidden>
-    <div class="mcg">
-      <div class="mcard">
-        <h3><span class="en">Momcozy for your store</span><span class="zh">为你的门店引入 Momcozy</span></h3>
-        <p><span class="en">We are an authorized Momcozy distributor serving small, independent and online retail accounts in the US.</span><span class="zh">我们是 Momcozy 授权分销商，服务美国中小型、独立及线上零售客户。</span></p>
-        <div class="seg"><span class="en">Wearable breast pumps</span><span class="zh">穿戴式吸奶器</span><span class="en">Baby monitors</span><span class="zh">婴儿监护器</span><span class="en">Bottle warmers &amp; washers</span><span class="zh">温奶器与洗瓶机</span><span class="en">Nursing essentials</span><span class="zh">哺乳用品</span></div>
-        <ul class="ticks">
-          <li><span class="en">Wholesale pricing for independent and online retailers</span><span class="zh">面向独立门店与线上零售商的批发价格</span></li>
-          <li><span class="en">Drop-ship options from US stock — no inventory needed</span><span class="zh">可从美国库存直接代发——无需囤货</span></li>
-          <li><span class="en">One vendor account for setup, ordering and returns</span><span class="zh">一个供应商账户搞定开户、下单与退货</span></li>
-        </ul>
-        <div class="mcbtns"><a class="btn" href="https://zhuren.myshopify.com/collections/momcozy"><span class="en">Shop all Momcozy products</span><span class="zh">查看全部 Momcozy 产品</span></a><button class="btn ghost" id="mcAsk"><span class="en">Request wholesale info</span><span class="zh">获取批发信息</span></button></div>
-      </div>
-      <div class="mcbs"><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-air-1-ultra-slim-breast-pump"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/MomcozyAir1Ultra-slimBreastPump_1.png?v=1796930635&amp;width=400" alt="Momcozy Air 1 Ultra-slim Breast Pump" width="200" height="200" loading="lazy"><b>Air 1 Ultra-slim Breast Pump</b></a><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-m5-smart-wearable-breast-pump"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/1_b8f691a7-6acf-44dc-acbc-ed6bf82e8a9d.jpg?v=1796930636&amp;width=400" alt="Momcozy M5 Smart Wearable Breast Pump" width="200" height="200" loading="lazy"><b>M5 Smart Wearable Breast Pump</b></a><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-s12-pro-quick-wearable-breast-pump"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/1.1_a787cf6f-0656-44dc-86e9-0a4f75846cbc.jpg?v=1796930637&amp;width=400" alt="Momcozy S12 Pro Quick Wearable Breast Pump" width="200" height="200" loading="lazy"><b>S12 Pro Quick Wearable Breast Pump</b></a><a class="mcp" href="https://zhuren.myshopify.com/products/momcozy-kleanpal-pro-bottle-washer-sterilizer"><span class="bsell"><span class="en">Best seller</span><span class="zh">热销</span></span><img src="https://cdn.shopify.com/s/files/1/0861/3448/9445/files/untitled_design_7_1.webp?v=1796930638&amp;width=400" alt="Momcozy KleanPal Pro Bottle Washer &amp; Sterilizer" width="200" height="200" loading="lazy"><b>KleanPal Pro Bottle Washer &amp; Sterilizer</b></a></div>
+    <p class="tpl"><span class="en">Authorized US distributor of Momcozy for small, independent and online retailers, plus individual buyers.</span><span class="zh">Momcozy 美国授权分销商，服务中小型、独立及线上零售商，也面向个人买家。</span></p>
+    <p class="tpl"><a class="btn" href="https://zhuren.myshopify.com/collections/momcozy"><span class="en">Shop all Momcozy products</span><span class="zh">查看全部 Momcozy 产品</span></a></p>
+    <h3 class="pw"><span class="en">What retailers get from us</span><span class="zh">零售商可以获得</span></h3>
+    <div class="seg">
+      <span class="en">Wholesale pricing</span><span class="zh">批发价格</span>
+      <span class="en">Drop-ship from US stock</span><span class="zh">美国库存直接代发</span>
+      <span class="en">No inventory needed</span><span class="zh">无需囤货</span>
+      <span class="en">One vendor account for setup, ordering and returns</span><span class="zh">一个账户搞定开户、下单与退货</span>
     </div>
+    <p class="small" style="margin-top:10px"><button class="tlink" id="mcAsk"><span class="en">Request wholesale info</span><span class="zh">获取批发信息</span></button></p>
+    <div class="jkgrid">
+      <div class="prods" id="prods-mc"></div>
+      <aside class="cart" aria-live="polite"></aside>
+    </div>
+    <p class="small allj"><a class="btn ghost" href="https://zhuren.myshopify.com/collections/momcozy"><span class="en">View all Momcozy products</span><span class="zh">查看全部 Momcozy 产品</span></a> <span class="en">Need a model not listed? Ask about any product in the Momcozy range.</span><span class="zh">没有你要的型号？Momcozy 全系产品均可询价。</span></p>
   </div>
 
   <div class="tp" id="t-shop" role="tabpanel" hidden>
@@ -656,32 +648,41 @@ function renderCases(){
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fil=b.dataset.f;renderCases()}});
 
-/* ---------- Jackery quote list ---------- */
+/* ---------- quote list (Jackery + Momcozy) ---------- */
 const SHOP='https://zhuren.myshopify.com';
 const PRODS=[
  {id:'e5000p',h:'jackery-explorer-5000-plus',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/zr-e5000-plus.webp?v=1796927991&width=640',n:'Explorer 5000 Plus',d:{en:'5,040 Wh power station with 7,200 W output and 120/240 V support. Expandable with battery packs for whole-home backup.',zh:'5040 Wh 容量、7200W 输出，支持 120/240V；可加装电池包扩容，用于整屋备电。'},w:70},
  {id:'bp5000p',h:'jackery-battery-pack-5000-plus',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/zr-battery-pack-5000-plus.webp?v=1796927991&width=640',n:'Battery Pack 5000 Plus',d:{en:'5,040 Wh LFP expansion battery for the Explorer 5000 Plus, rated for 4,000+ charge cycles.',zh:'Explorer 5000 Plus 专用 5040 Wh 磷酸铁锂扩容电池，4000 次以上充放电循环。'},w:62,pack:1},
  {id:'hp3600p',h:'jackery-homepower-3600-plus',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/zr-homepower-3600-plus.webp?v=1796927991&width=640',n:'HomePower 3600 Plus',d:{en:'3,584 Wh, 3,600 W plug-and-play home backup, expandable to 21 kWh.',zh:'3584 Wh、3600W 即插即用家庭备电，可扩容至 21 kWh。'},w:60},
- {id:'ss500x',h:'jackery-solarsaga-500-x',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/zr-solarsaga-500-x.webp?v=1796927991&width=640',n:'SolarSaga 500 X',d:{en:'500 W bifacial folding solar panel, IP68 waterproof, made of six panels that also work individually.',zh:'500W 双面折叠太阳能板，IP68 防水，由六块可单独使用的面板组成。'},w:0}
+ {id:'ss500x',h:'jackery-solarsaga-500-x',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/zr-solarsaga-500-x.webp?v=1796927991&width=640',n:'SolarSaga 500 X',d:{en:'500 W bifacial folding solar panel, IP68 waterproof, made of six panels that also work individually.',zh:'500W 双面折叠太阳能板，IP68 防水，由六块可单独使用的面板组成。'},w:0},
+ {id:'mc-air1',b:'Momcozy',h:'momcozy-air-1-ultra-slim-breast-pump',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/MomcozyAir1Ultra-slimBreastPump_1.png?v=1796930635&width=640',n:'Air 1 Ultra-slim Breast Pump',d:{en:'Ultra-slim 2.4-inch wearable pump with a wireless charging case good for up to 15 sessions.',zh:'机身仅 2.4 英寸的超薄穿戴式吸奶器，无线充电盒可支持约 15 次吸奶。'}},
+ {id:'mc-m5',b:'Momcozy',h:'momcozy-m5-smart-wearable-breast-pump',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/1_b8f691a7-6acf-44dc-acbc-ed6bf82e8a9d.jpg?v=1796930636&width=640',n:'M5 Smart Wearable Breast Pump',d:{en:'Hands-free wearable pump with app control, DoubleFit flange and 30-minute auto stop.',zh:'免手扶穿戴式吸奶器，支持 App 控制，DoubleFit 喇叭罩，30 分钟自动停止。'}},
+ {id:'mc-s12',b:'Momcozy',h:'momcozy-s12-pro-quick-wearable-breast-pump',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/1.1_a787cf6f-0656-44dc-86e9-0a4f75846cbc.jpg?v=1796930637&width=640',n:'S12 Pro Quick Wearable Breast Pump',d:{en:'The upgraded S12 Pro: up to -292 mmHg suction and a 4-part setup that is quick to clean.',zh:'S12 Pro 升级款，最高 -292 mmHg 吸力，4 个部件，清洗方便。'}},
+ {id:'mc-kp',b:'Momcozy',h:'momcozy-kleanpal-pro-bottle-washer-sterilizer',img:'https://cdn.shopify.com/s/files/1/0861/3448/9445/files/untitled_design_7_1.webp?v=1796930638&width=640',n:'KleanPal Pro Bottle Washer &amp; Sterilizer',d:{en:'Washes, sterilizes, dries and stores up to 4 bottles in one automatic cycle.',zh:'一键完成清洗、消毒、烘干和储存，一次最多 4 个奶瓶。'}}
 ];
 let cart={};try{cart=JSON.parse(store.get('zr-cart')||'{}')||{}}catch(e){cart={}}
 const ico=p=>p.pack?`<svg viewBox="0 0 160 104" aria-hidden="true"><ellipse cx="80" cy="96" rx="${p.w+6}" ry="5" fill="var(--rule)"/><rect x="${80-p.w}" y="30" width="${p.w*2}" height="62" rx="12" fill="#2b2f3a"/><rect x="${80-p.w}" y="30" width="${p.w*2}" height="9" rx="4.5" fill="var(--amber)"/><rect x="${80-p.w+14}" y="52" width="${p.w*2-28}" height="6" rx="3" fill="#fff" opacity=".25"/><rect x="${80-p.w+14}" y="66" width="${p.w*2-28}" height="6" rx="3" fill="#fff" opacity=".25"/></svg>`:p.w?`<svg viewBox="0 0 160 104" aria-hidden="true"><ellipse cx="80" cy="96" rx="${p.w+6}" ry="5" fill="var(--rule)"/><rect x="${80-p.w}" y="24" width="${p.w*2}" height="68" rx="14" fill="var(--amber)"/><rect x="${80-p.w}" y="24" width="${p.w*2}" height="10" rx="5" fill="#fff" opacity=".35"/><rect x="${80-p.w+12}" y="12" width="${p.w*2-24}" height="14" rx="7" fill="#2b2f3a"/><rect x="${80-p.w+14}" y="42" width="${Math.min(40,p.w)}" height="22" rx="5" fill="#2b2f3a"/><circle cx="${80+p.w-22}" cy="74" r="6" fill="#2b2f3a"/><circle cx="${80+p.w-42}" cy="74" r="6" fill="#2b2f3a"/></svg>`:`<svg viewBox="0 0 160 104" aria-hidden="true"><ellipse cx="82" cy="96" rx="64" ry="5" fill="var(--rule)"/><g transform="skewX(-12) translate(24 0)">${[0,1,2,3].map(k=>`<rect x="${8+k*30}" y="16" width="27" height="74" rx="4" fill="#1f4bff" opacity="${.72+k*.07}"/><path d="M${8+k*30} 40 h27 M${8+k*30} 64 h27" stroke="#fff" stroke-opacity=".3"/>`).join('')}</g></svg>`;
-$('#prods').innerHTML=PRODS.map(p=>`<div class="prod"><div class="pic"><span class="bsell">${B({en:'Best seller',zh:'热销'})}</span>${p.img?`<img src="${p.img}" alt="Jackery ${esc(p.n)}" width="320" height="320" loading="lazy">`:ico(p)}</div><h3><a class="plink" href="${SHOP}/products/${p.h}">Jackery ${esc(p.n)}</a></h3><p>${B(p.d)}</p><a class="buylink" href="${SHOP}/products/${p.h}">${B({en:'Buy online',zh:'在线购买'})}</a><div class="row"><input class="qty" type="number" min="1" value="1" id="q-${p.id}" aria-label="Quantity"><button class="btn" data-add="${p.id}">${B({en:'Bulk buy quote',zh:'批量采购询价'})}</button></div></div>`).join('');
-$('#prods').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add,q=Math.max(1,parseInt($('#q-'+id).value)||1);cart[id]=(cart[id]||0)+q;store.set('zr-cart',JSON.stringify(cart));renderCart()});
+const BR=p=>p.b||'Jackery';
+const card=p=>`<div class="prod"><div class="pic"><span class="bsell">${B({en:'Best seller',zh:'热销'})}</span>${p.img?`<img src="${p.img}" alt="${BR(p)} ${esc(p.n)}" width="320" height="320" loading="lazy">`:ico(p)}</div><h3><a class="plink" href="${SHOP}/products/${p.h}">${BR(p)} ${p.n}</a></h3><p>${B(p.d)}</p><a class="buylink" href="${SHOP}/products/${p.h}">${B({en:'Buy online',zh:'在线购买'})}</a><div class="row"><input class="qty" type="number" min="1" value="1" id="q-${p.id}" aria-label="Quantity"><button class="btn" data-add="${p.id}">${B({en:'Bulk buy quote',zh:'批量采购询价'})}</button></div></div>`;
+$('#prods').innerHTML=PRODS.filter(p=>BR(p)==='Jackery').map(card).join('');
+$('#prods-mc').innerHTML=PRODS.filter(p=>BR(p)==='Momcozy').map(card).join('');
+$$('#prods,#prods-mc').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add,q=Math.max(1,parseInt($('#q-'+id).value)||1);cart[id]=(cart[id]||0)+q;store.set('zr-cart',JSON.stringify(cart));renderCart()}));
+const pn=id=>{const p=PRODS.find(x=>x.id===id);return p?`${BR(p)} ${p.n.replace('&amp;','&')}`:id};
 function quoteText(){
-  const lines=Object.entries(cart).map(([id,q])=>`- Jackery ${PRODS.find(p=>p.id===id)?.n||id} × ${q}`);
-  return `Hello Zhuren Solutions,\n\nPlease send a quote for:\n${lines.join('\n')}\n\nOrganization:\nDelivery ZIP code:\nNeeded by:\nPurchase order / tax-exempt status:\n`;
+  const lines=Object.entries(cart).filter(([id])=>PRODS.some(p=>p.id===id)).map(([id,q])=>`- ${pn(id)} × ${q}`);
+  return `Hello Zhuren Solutions,\n\nPlease send a quote for:\n${lines.join('\n')}\n\nOrganization / store:\nDelivery ZIP code:\nNeeded by:\nPurchase order / tax-exempt status:\n`;
 }
 function renderCart(){
-  const ids=Object.keys(cart).filter(k=>PRODS.some(p=>p.id===k)),c=$('#cart');
-  const body=ids.length?`<ul>${ids.map(id=>`<li><span>${esc(PRODS.find(p=>p.id===id).n)} <b>× ${cart[id]}</b></span><button data-rm="${id}">${B({en:'Remove',zh:'移除'})}</button></li>`).join('')}</ul><div class="acts"><button class="btn" id="rqQ">${B({en:'Request this quote',zh:'提交询价'})}</button><button class="btn ghost" id="cpQ">${B({en:'Copy list',zh:'复制清单'})}</button></div><p class="small" id="cpMsg">${B({en:'We reply with pricing and lead time.',zh:'我们会回复报价与交期。'})}</p>`:`<p class="empty">${B({en:'Your quote list is empty. Add products to request pricing for your organization.',zh:'询价单为空。添加产品，为你的机构获取报价。'})}</p>`;
-  c.innerHTML=`<h3>${B({en:'Quote list',zh:'询价单'})}</h3>${body}`;
+  const ids=Object.keys(cart).filter(k=>PRODS.some(p=>p.id===k));
+  const body=ids.length?`<ul>${ids.map(id=>`<li><span>${esc(pn(id))} <b>× ${cart[id]}</b></span><button data-rm="${id}">${B({en:'Remove',zh:'移除'})}</button></li>`).join('')}</ul><div class="acts"><button class="btn rqQ">${B({en:'Request this quote',zh:'提交询价'})}</button><button class="btn ghost cpQ">${B({en:'Copy list',zh:'复制清单'})}</button></div><p class="small cpMsg">${B({en:'We reply with pricing and lead time.',zh:'我们会回复报价与交期。'})}</p>`:`<p class="empty">${B({en:'Your quote list is empty. Add products to request volume pricing.',zh:'询价单为空。添加产品，获取批量采购报价。'})}</p>`;
+  $$('.cart').forEach(c=>c.innerHTML=`<h3>${B({en:'Quote list',zh:'询价单'})}</h3>${body}`);
 }
-$('#cart').addEventListener('click',async e=>{
+$$('.cart').forEach(c=>c.addEventListener('click',async e=>{
   const rm=e.target.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];store.set('zr-cart',JSON.stringify(cart));renderCart();return}
-  if(e.target.closest('#rqQ')){$('.role button[data-role=buyer]').click();F.elements.cat.value='Jackery quote';F.elements.msg.value=quoteText();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
-  if(e.target.closest('#cpQ')){try{await navigator.clipboard.writeText(quoteText());$('#cpMsg').innerHTML=B({en:'Copied. Paste it into an email to sales@gozhuren.com.',zh:'已复制，请粘贴到发给 sales@gozhuren.com 的邮件中。'})}catch(err){$('#cpMsg').innerHTML=B({en:'Copy was blocked — select the list and copy it manually.',zh:'复制被浏览器拦截，请手动选择并复制。'})}}
-});
+  const msg=t=>$$('.cpMsg').forEach(m=>m.innerHTML=B(t));
+  if(e.target.closest('.rqQ')){$('.role button[data-role=buyer]').click();F.elements.cat.value='Bulk buy quote';F.elements.msg.value=quoteText();$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  if(e.target.closest('.cpQ')){try{await navigator.clipboard.writeText(quoteText());msg({en:'Copied. Paste it into an email to sales@gozhuren.com.',zh:'已复制，请粘贴到发给 sales@gozhuren.com 的邮件中。'})}catch(err){msg({en:'Copy was blocked — select the list and copy it manually.',zh:'复制被浏览器拦截，请手动选择并复制。'})}}
+}));
 
 
 /* ---------- founders ---------- */
